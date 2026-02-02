@@ -1,0 +1,17 @@
+# Python dependencies for AutoVId video processing
+# Install with: pip install -r requirements.txt
+
+# Core dependencies
+ffmpeg-python>=0.2.0
+
+# Whisper for transcription
+openai-whisper>=20231117
+
+# Optional: Groq client for LLM integration
+groq>=0.4.0
+
+# Optional: OpenRouter client for fallback LLM
+openai>=1.0.0
+
+# For XML generation (Resolve export)
+lxml>=5.0.0

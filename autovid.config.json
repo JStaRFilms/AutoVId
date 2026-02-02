@@ -1,0 +1,31 @@
+{
+    "name": "AutoVId",
+    "version": "0.1.0",
+    "description": "Agent-orchestrated video editing workflow for YouTube talking-head videos",
+    "video": {
+        "maxDurationMinutes": 60,
+        "supportedFormats": [
+            ".mp4",
+            ".mov",
+            ".mkv",
+            ".avi"
+        ],
+        "defaultCodec": "h264"
+    },
+    "audio": {
+        "supportedFormats": [
+            ".mp3",
+            ".wav",
+            ".m4a",
+            ".aac"
+        ]
+    },
+    "retention": {
+        "cutIntervalSeconds": 4,
+        "patternInterruptIntervalSeconds": 50
+    },
+    "providers": {
+        "primary": "groq",
+        "fallback": "openrouter"
+    }
+}
