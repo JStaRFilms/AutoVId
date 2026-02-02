@@ -4,3 +4,4 @@
 
 export * from './BRollCode';
 export * from './BRollDiagram';
+export * from './Caption';
