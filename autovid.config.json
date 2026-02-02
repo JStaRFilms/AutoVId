@@ -2,6 +2,17 @@
     "name": "AutoVId",
     "version": "0.1.0",
     "description": "Agent-orchestrated video editing workflow for YouTube talking-head videos",
+    "llm": {
+        "provider": "groq",
+        "model": "llama-3.3-70b-versatile",
+        "temperature": 0.2
+    },
+    "assets": {
+        "music_library": "D:/Music/YouTube_Tracks/",
+        "sfx_library": "D:/SFX/",
+        "broll_library": "D:/B-Roll/",
+        "screen_recordings": "D:/ScreenRecordings/"
+    },
     "video": {
         "maxDurationMinutes": 60,
         "supportedFormats": [

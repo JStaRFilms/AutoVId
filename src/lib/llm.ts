@@ -3,7 +3,10 @@
  * 
  * Handles provider switching between Groq and OpenRouter
  * Supports Groq API free tier with rate limit awareness (20 RPM)
+ * Reads configuration from autovid.config.json
  */
+
+import { getLLMConfig, LLMConfig } from './config';
 
 export type LLMProvider = 'groq' | 'openrouter';
 
@@ -158,6 +161,7 @@ async function callOpenRouter(
 
 /**
  * Analyze text with LLM using configured provider
+ * Reads provider and model from config, with env var override support
  * 
  * @param prompt - The prompt to send to the LLM
  * @param options - Configuration options for the LLM call
@@ -167,9 +171,19 @@ export async function analyzeWithLLM(
     prompt: string,
     options: LLMOptions = {}
 ): Promise<string> {
-    const provider: LLMProvider = options.provider || 'groq';
-    const model = options.model || DEFAULT_MODELS[provider];
-    const temperature = options.temperature ?? 0.2;
+    // Get config settings
+    const config = getLLMConfig();
+
+    // Determine provider: options > env var > config
+    const envProvider = process.env.AUTOVID_LLM_PROVIDER;
+    const provider: LLMProvider = options.provider ||
+        (envProvider === 'groq' || envProvider === 'openrouter' ? envProvider : config.provider) as LLMProvider;
+
+    // Determine model: options > env var > config
+    const envModel = process.env.AUTOVID_LLM_MODEL;
+    const model = options.model || envModel || config.model;
+
+    const temperature = options.temperature ?? config.temperature ?? 0.2;
     const maxTokens = options.maxTokens ?? 1024;
 
     let response: LLMResponse;

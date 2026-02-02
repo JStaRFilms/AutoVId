@@ -2,6 +2,7 @@
  * Configuration Module
  * 
  * Loads and validates global configuration from autovid.config.json
+ * Supports environment variable overrides for asset paths and LLM settings
  */
 
 import * as fs from 'fs';
@@ -11,10 +12,25 @@ export interface AutoVIdConfig {
     name: string;
     version: string;
     description: string;
+    llm: LLMConfig;
+    assets: AssetsConfig;
     video: VideoConfig;
     audio: AudioConfig;
     retention: RetentionConfig;
     providers: ProvidersConfig;
+}
+
+export interface LLMConfig {
+    provider: 'groq' | 'openrouter';
+    model: string;
+    temperature?: number;
+}
+
+export interface AssetsConfig {
+    music_library: string;
+    sfx_library: string;
+    broll_library: string;
+    screen_recordings: string;
 }
 
 export interface VideoConfig {
@@ -39,27 +55,140 @@ export interface ProvidersConfig {
 
 let cachedConfig: AutoVIdConfig | null = null;
 
-export function loadConfig(): AutoVIdConfig {
+/**
+ * Get environment variable with fallback to undefined
+ */
+function getEnvVar(key: string): string | undefined {
+    return process.env[key];
+}
+
+/**
+ * Apply environment variable overrides to asset paths
+ */
+function applyEnvOverrides(config: AutoVIdConfig): AutoVIdConfig {
+    // Override asset paths from environment variables
+    if (config.assets) {
+        const envOverrides: (keyof AssetsConfig)[] = [
+            'music_library',
+            'sfx_library',
+            'broll_library',
+            'screen_recordings'
+        ];
+
+        for (const key of envOverrides) {
+            const envKey = `AUTOVID_ASSET_${key.toUpperCase()}`;
+            const envValue = getEnvVar(envKey);
+            if (envValue) {
+                config.assets[key] = envValue;
+            }
+        }
+    }
+
+    // Override LLM provider from environment variable
+    if (config.llm) {
+        const envProvider = getEnvVar('AUTOVID_LLM_PROVIDER');
+        if (envProvider && (envProvider === 'groq' || envProvider === 'openrouter')) {
+            config.llm.provider = envProvider;
+        }
+
+        const envModel = getEnvVar('AUTOVID_LLM_MODEL');
+        if (envModel) {
+            config.llm.model = envModel;
+        }
+    }
+
+    return config;
+}
+
+export function loadConfig(configPath?: string): AutoVIdConfig {
     if (cachedConfig) {
         return cachedConfig;
     }
 
-    const configPath = path.join(process.cwd(), 'autovid.config.json');
+    const searchPaths = [
+        configPath,
+        path.join(process.cwd(), 'autovid.config.json'),
+        path.join(process.env.HOME || '', '.autovid.config.json'),
+        path.join(process.env.USERPROFILE || '', '.autovid.config.json'),
+    ].filter(Boolean) as string[];
 
-    if (!fs.existsSync(configPath)) {
-        throw new Error(`Configuration file not found: ${configPath}`);
+    let foundPath: string | null = null;
+    for (const p of searchPaths) {
+        if (fs.existsSync(p)) {
+            foundPath = p;
+            break;
+        }
     }
 
-    const fileContent = fs.readFileSync(configPath, 'utf-8');
+    if (!foundPath) {
+        throw new Error('autovid.config.json not found. Please create it in project root or home directory.');
+    }
+
+    const fileContent = fs.readFileSync(foundPath, 'utf-8');
     const config = JSON.parse(fileContent) as AutoVIdConfig;
 
+    // Apply environment variable overrides
+    const configWithOverrides = applyEnvOverrides(config);
+
     // Validate required fields
+    validateConfig(configWithOverrides);
+
+    cachedConfig = configWithOverrides;
+    return configWithOverrides;
+}
+
+function validateConfig(config: AutoVIdConfig): void {
+    // Validate required sections
+    if (!config.llm) {
+        throw new Error('Invalid configuration: missing llm section');
+    }
+    if (!config.assets) {
+        throw new Error('Invalid configuration: missing assets section');
+    }
     if (!config.video || !config.audio || !config.retention || !config.providers) {
         throw new Error('Invalid configuration: missing required sections');
     }
 
-    cachedConfig = config;
-    return config;
+    // Validate required asset paths
+    if (!config.assets.music_library) {
+        throw new Error('Config must include assets.music_library path');
+    }
+    if (!config.assets.sfx_library) {
+        throw new Error('Config must include assets.sfx_library path');
+    }
+
+    // Validate LLM settings
+    if (!config.llm.provider) {
+        throw new Error('Config must include llm.provider');
+    }
+    if (!config.llm.model) {
+        throw new Error('Config must include llm.model');
+    }
+}
+
+/**
+ * Get asset paths from configuration
+ * Reads from config, supports environment variable overrides
+ */
+export function getAssetPaths(): AssetsConfig {
+    const config = loadConfig();
+    return config.assets;
+}
+
+/**
+ * Get LLM configuration
+ * Reads from config, supports environment variable overrides
+ */
+export function getLLMConfig(): LLMConfig {
+    const config = loadConfig();
+    return config.llm;
+}
+
+/**
+ * Clear cached config (useful for testing)
+ */
+export function clearConfigCache(): void {
+    cachedConfig = null;
 }
 
 export function getConfig(): AutoVIdConfig {
