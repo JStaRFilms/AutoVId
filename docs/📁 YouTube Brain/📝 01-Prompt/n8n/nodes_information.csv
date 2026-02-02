@@ -1,0 +1,848 @@
+displayName,description
+Action Network,Consume the Action Network API
+ActiveCampaign,Create and edit data in ActiveCampaign
+ActiveCampaign Trigger,Handle ActiveCampaign events via webhooks
+Acuity Scheduling Trigger,Handle Acuity Scheduling events via webhooks
+Adalo,Consume Adalo API
+Affinity,Consume Affinity API
+Affinity Trigger,Handle Affinity events via webhooks
+Agile CRM,Consume Agile CRM API
+Airtable,"Read, update, write and delete data from Airtable"
+Airtable,"Read, update, write and delete data from Airtable"
+Airtable Trigger,Starts the workflow when Airtable events occur
+Airtop,Scrape and control any site with Airtop
+AI Transform,Modify data based on instructions written in plain english
+AMQP Sender,"Sends a raw-message via AMQP 1.0, executed once per item"
+AMQP Trigger,Listens to AMQP 1.0 Messages
+APITemplate.io,Consume the APITemplate.io API
+Asana,Consume Asana REST API
+Asana Trigger,Starts the workflow when Asana events occur.
+Automizy,Consume Automizy API
+Autopilot,Consume Autopilot API
+Autopilot Trigger,Handle Autopilot events via webhooks
+AWS Lambda,Invoke functions on AWS Lambda
+AWS SNS,Sends data to AWS SNS
+AWS SNS Trigger,Handle AWS SNS events via webhooks
+AWS Certificate Manager,Sends data to AWS Certificate Manager
+AWS Cognito,Sends data to AWS Cognito
+AWS Comprehend,Sends data to Amazon Comprehend
+AWS DynamoDB,Consume the AWS DynamoDB API
+AWS ELB,Sends data to AWS ELB API
+AWS IAM,Interacts with Amazon IAM
+AWS Rekognition,Sends data to AWS Rekognition
+AWS S3,Sends data to AWS S3
+AWS S3,Sends data to AWS S3
+AWS SES,Sends data to AWS SES
+AWS SQS,Sends messages to AWS SQS
+AWS Textract,Sends data to Amazon Textract
+AWS Transcribe,Sends data to AWS Transcribe
+BambooHR,Consume BambooHR API
+Bannerbear,Consume Bannerbear API
+Baserow,Consume the Baserow API
+Beeminder,Consume Beeminder API
+Bitbucket Trigger,Handle Bitbucket events via webhooks
+Bitly,Consume Bitly API
+Bitwarden,Consume the Bitwarden API
+Box,Consume Box API
+Box Trigger,Starts the workflow when Box events occur
+Brandfetch,Consume Brandfetch API
+Bubble,Consume the Bubble Data API
+Cal.com Trigger,Handle Cal.com events via webhooks
+Calendly Trigger,Starts the workflow when Calendly events occur
+Chargebee,Retrieve data from Chargebee API
+Chargebee Trigger,Starts the workflow when Chargebee events occur
+CircleCI,Consume CircleCI API
+Webex by Cisco,Consume the Cisco Webex API
+Webex by Cisco Trigger,Starts the workflow when Cisco Webex events occur.
+Cloudflare,Consume Cloudflare API
+Clearbit,Consume Clearbit API
+ClickUp,Consume ClickUp API (Beta)
+ClickUp Trigger,Handle ClickUp events via webhooks (Beta)
+Clockify,Consume Clockify REST API
+Clockify Trigger,Listens to Clockify events
+Cockpit,Consume Cockpit API
+Coda,Consume Coda API
+Code,Run custom JavaScript or Python code
+CoinGecko,Consume CoinGecko API
+Compare Datasets,Compare two inputs for changes
+Compression,Compress and decompress files
+Contentful,Consume Contentful API
+ConvertKit,Consume ConvertKit API
+ConvertKit Trigger,Handle ConvertKit events via webhooks
+Copper,Consume the Copper API
+Copper Trigger,Handle Copper events via webhooks
+Cortex,Apply the Cortex analyzer/responder on the given entity
+CrateDB,Add and update data in CrateDB
+Cron,Triggers the workflow at a specific time
+crowd.dev,crowd.dev is an open-source suite of community and data tools built to unlock community-led growth for your organization.
+crowd.dev Trigger,Starts the workflow when crowd.dev events occur.
+Crypto,Provide cryptographic utilities
+Customer.io,Consume Customer.io API
+Customer.io Trigger,Starts the workflow on a Customer.io update (Beta)
+Data table,Permanently save data across workflow executions in a table
+Date & Time,Manipulate date and time values
+Date & Time,Allows you to manipulate date and time values
+DebugHelper,Causes problems intentionally and generates useful data for debugging
+DeepL,Translate data using DeepL
+Demio,Consume the Demio API
+DHL,Consume DHL API
+Discord,Sends data to Discord
+Discord,Sends data to Discord
+Discourse,Consume Discourse API
+Disqus,Access data on Disqus
+Drift,Consume Drift API
+Dropbox,Access data on Dropbox
+Dropcontact,Find B2B emails and enrich contacts
+Edit Image,"Edits an image like blur, resize or adding border and text"
+E-goi,Consume E-goi API
+Elasticsearch,Consume the Elasticsearch API
+Elastic Security,Consume the Elastic Security API
+Email Trigger (IMAP),Triggers the workflow when a new email is received
+Email Trigger (IMAP),Triggers the workflow when a new email is received
+Send Email,Sends an email using SMTP protocol
+Send Email,Sends an Email
+Emelia,Consume the Emelia API
+Emelia Trigger,Handle Emelia campaign activity events via webhooks
+ERPNext,Consume ERPNext API
+Error Trigger,Triggers the workflow when another workflow has an error
+Evaluation Trigger,Run a test dataset through your workflow to check performance
+Evaluation,Runs an evaluation
+Eventbrite Trigger,Handle Eventbrite events via webhooks
+Execute Command,Executes a command on the host
+Execute Sub-workflow,Execute another workflow
+Execute Workflow Trigger,"Helpers for calling other n8n workflows. Used for designing modular, microservice-like workflows."
+Execution Data,Add execution data for search
+Facebook Graph API,Interacts with Facebook using the Graph API
+Facebook Trigger,Starts the workflow when Facebook events occur
+Facebook Lead Ads Trigger,Handle Facebook Lead Ads events via webhooks
+Figma Trigger (Beta),Starts the workflow when Figma events occur
+FileMaker,Retrieve data from the FileMaker data API
+Read/Write Files from Disk,Read or write files from the computer that runs n8n
+Convert to File,Convert JSON data to binary data
+Extract from File,Convert binary data to JSON
+Filter,Remove items matching a condition
+Filter,Remove items matching a condition
+Flow,Consume Flow API
+Flow Trigger,Handle Flow events via webhooks
+n8n Form,Generate webforms in n8n and pass their responses to the workflow
+n8n Form Trigger,Generate webforms in n8n and pass their responses to the workflow
+n8n Form Trigger,Generate webforms in n8n and pass their responses to the workflow
+Form.io Trigger,Handle form.io events via webhooks
+Formstack Trigger,Starts the workflow on a Formstack form submission.
+Freshdesk,Consume Freshdesk API
+Freshservice,Consume the Freshservice API
+Freshworks CRM,Consume the Freshworks CRM API
+FTP,Transfer files via FTP or SFTP
+Function,"Run custom function code which gets executed once and allows you to add, remove, change and replace items"
+Function Item,Run custom function code which gets executed once per item
+GetResponse,Consume GetResponse API
+GetResponse Trigger,Starts the workflow when GetResponse events occur
+Ghost,Consume Ghost API
+Git,Control git.
+GitHub,Consume GitHub API
+Github Trigger,Starts the workflow when Github events occur
+GitLab,Retrieve data from GitLab API
+GitLab Trigger,Starts the workflow when GitLab events occur
+Gong,Interact with Gong API
+Google Ads,Use the Google Ads API
+Google Analytics,Use the Google Analytics API
+Google Analytics,Use the Google Analytics API
+Google BigQuery,Consume Google BigQuery API
+Google BigQuery,Consume Google BigQuery API
+Google Books,Read data from Google Books
+Google Calendar,Consume Google Calendar API
+Google Calendar Trigger,Starts the workflow when Google Calendar events occur
+Google Chat,Consume Google Chat API
+Google Cloud Natural Language,Consume Google Cloud Natural Language API
+Google Cloud Storage,Use the Google Cloud Storage API
+Google Contacts,Consume Google Contacts API
+Google Docs,Consume Google Docs API.
+Google Drive,Access data on Google Drive
+Google Drive,Access data on Google Drive
+Google Drive Trigger,Starts the workflow when Google Drive events occur
+Google Cloud Firestore,Interact with Google Firebase - Cloud Firestore API
+Google Cloud Realtime Database,Interact with Google Firebase - Realtime Database API
+Gmail,Consume the Gmail API
+Gmail,Consume the Gmail API
+Gmail Trigger,Fetches emails from Gmail and starts the workflow on specified polling intervals.
+Google Workspace Admin,Consume Google Workspace Admin API
+Google Business Profile,Consume Google Business Profile API
+Google Business Profile Trigger,Fetches reviews from Google Business Profile and starts the workflow on specified polling intervals.
+Google Perspective,Consume Google Perspective API
+Google Sheets,"Read, update and write data to Google Sheets"
+Google Sheets ,"Read, update and write data to Google Sheets"
+Google Sheets Trigger,Starts the workflow when Google Sheets events occur
+Google Slides,Consume the Google Slides API
+Google Tasks,Consume Google Tasks API
+Google Translate,Translate data using Google Translate
+YouTube,Consume YouTube API
+Gotify,Consume Gotify API
+GoToWebinar,Consume the GoToWebinar API
+Grafana,Consume the Grafana API
+GraphQL,Makes a GraphQL request and returns the received data
+Grist,Consume the Grist API
+Gumroad Trigger,Handle Gumroad events via webhooks
+Hacker News,Consume Hacker News API
+HaloPSA,Consume HaloPSA API
+Harvest,Access data on Harvest
+Help Scout,Consume Help Scout API
+Help Scout Trigger,Starts the workflow when Help Scout events occur
+HighLevel,Consume HighLevel API v2
+HighLevel,Consume HighLevel API v1
+Home Assistant,Consume Home Assistant API
+HTML Extract,Extracts data from HTML
+HTML,Work with HTML
+HTTP Request,Makes an HTTP request and returns the response data
+HTTP Request,Makes an HTTP request and returns the response data
+HTTP Request,Makes an HTTP request and returns the response data
+HubSpot,Consume HubSpot API
+HubSpot,Consume HubSpot API
+HubSpot Trigger,Starts the workflow when HubSpot events occur
+Humantic AI,Consume Humantic AI API
+Hunter,Consume Hunter API
+iCalendar,Create iCalendar file
+If,Route items to different branches (true/false)
+If,Route items to different branches (true/false)
+Intercom,Consume Intercom API
+Interval,Triggers the workflow in a given interval
+Invoice Ninja,Consume Invoice Ninja API
+Invoice Ninja Trigger,Starts the workflow when Invoice Ninja events occur
+Item Lists,Helper for working with lists of items and transforming arrays
+Item Lists,Helper for working with lists of items and transforming arrays
+Item Lists,Helper for working with lists of items and transforming arrays
+Iterable,Consume Iterable API
+Jenkins,Consume Jenkins API
+Jina AI,Interact with Jina AI API
+Jira Software,Consume Jira Software API
+Jira Trigger,Starts the workflow when Jira events occur
+JotForm Trigger,Handle JotForm events via webhooks
+JWT,JWT
+Kafka,Sends messages to a Kafka topic
+Kafka Trigger,Consume messages from a Kafka topic
+Keap,Consume Keap API
+Keap Trigger,Starts the workflow when Infusionsoft events occur
+Kitemaker,Consume the Kitemaker GraphQL API
+KoBoToolbox,Work with KoBoToolbox forms and submissions
+KoBoToolbox Trigger,Process KoBoToolbox submissions
+Ldap,Interact with LDAP servers
+Lemlist,Consume the Lemlist API
+Lemlist,Consume the Lemlist API
+Lemlist Trigger,Handle Lemlist events via webhooks
+Line,Consume Line API
+Linear,Consume Linear API
+Linear Trigger,Starts the workflow when Linear events occur
+LingvaNex,Consume LingvaNex API
+LinkedIn,Consume LinkedIn API
+Local File Trigger,Triggers a workflow on file system changes
+LoneScale Trigger,Trigger LoneScale Workflow
+LoneScale,"Create List, add / delete items"
+Magento 2,Consume Magento API
+Mailcheck,Consume Mailcheck API
+Mailchimp,Consume Mailchimp API
+Mailchimp Trigger,Handle Mailchimp events via webhooks
+MailerLite,Consume Mailer Lite API
+MailerLite,Consume Mailer Lite API
+MailerLite Trigger,Starts the workflow when MailerLite events occur
+MailerLite Trigger,Starts the workflow when MailerLite events occur
+Mailgun,Sends an email via Mailgun
+Mailjet,Consume Mailjet API
+Mailjet Trigger,Handle Mailjet events via webhooks
+Mandrill,Consume Mandrill API
+Manual Trigger,Runs the flow on clicking a button in n8n
+Markdown,Convert data between Markdown and HTML
+Marketstack,Consume Marketstack API
+Matrix,Consume Matrix API
+Mattermost,Sends data to Mattermost
+Mautic,Consume Mautic API
+Mautic Trigger,Handle Mautic events via webhooks
+Medium,Consume Medium API
+Merge,Merges data of multiple streams once data from both is available
+Merge,Merges data of multiple streams once data from both is available
+Merge,Merges data of multiple streams once data from both is available
+MessageBird,Sends SMS via MessageBird
+Metabase,Use the Metabase API
+Azure Cosmos DB,Interact with Azure Cosmos DB API
+Microsoft Dynamics CRM,Consume Microsoft Dynamics CRM API
+Microsoft Entra ID,Interact with Microsoft Entra ID API
+Microsoft Excel 365,Consume Microsoft Excel API
+Microsoft Excel,Consume Microsoft Excel API
+Microsoft Graph Security,Consume the Microsoft Graph Security API
+Microsoft OneDrive,Consume Microsoft OneDrive API
+Microsoft OneDrive Trigger,Trigger for Microsoft OneDrive API.
+Microsoft Outlook,Consume Microsoft Outlook API
+Microsoft Outlook,Consume Microsoft Outlook API
+Microsoft Outlook Trigger,Fetches emails from Microsoft Outlook and starts the workflow on specified polling intervals.
+Microsoft SharePoint,Interact with Microsoft SharePoint API
+Microsoft SQL,"Get, add and update data in Microsoft SQL"
+Azure Storage,Interact with Azure Storage API
+Microsoft Teams,Consume Microsoft Teams API
+Microsoft Teams,Consume Microsoft Teams API
+Microsoft Teams Trigger,"Triggers workflows in n8n based on events from Microsoft Teams, such as new messages or team updates, using specified configurations."
+Microsoft To Do,Consume Microsoft To Do API.
+Mindee,Consume Mindee API
+MISP,Consume the MISP API
+Mistral AI,Consume Mistral AI API
+Mocean,Send SMS and voice messages via Mocean
+Monday.com,Consume Monday.com API
+MongoDB,"Find, insert and update documents in MongoDB"
+Monica CRM,Consume the Monica CRM API
+Convert to/from binary data,Move data between binary and JSON properties
+MQTT,Push messages to MQTT
+MQTT Trigger,Listens to MQTT events
+MSG91,Sends transactional SMS via MSG91
+MySQL,"Get, add and update data in MySQL"
+MySQL,"Get, add and update data in MySQL"
+n8n,Handle events and perform actions on your n8n instance
+Customer Datastore (n8n training),Dummy node used for n8n training
+Customer Messenger (n8n training),Dummy node used for n8n training
+n8n Trigger,Handle events and perform actions on your n8n instance
+NASA,Retrieve data from the NASA API
+Netlify,Consume Netlify API
+Netlify Trigger,Handle netlify events via webhooks
+Nextcloud,Access data on Nextcloud
+NocoDB,"Read, update, write and delete data from NocoDB"
+Brevo,Consume Brevo API
+Brevo Trigger,Starts the workflow when Brevo events occur
+Sticky Note,Make your workflow easier to understand
+"No Operation, do nothing",No Operation
+Onfleet,Consume Onfleet API
+Onfleet Trigger,Starts the workflow when Onfleet events occur
+Netscaler ADC,Consume Netscaler ADC API
+Notion,Consume Notion API
+Notion,Consume Notion API
+Notion Trigger,Starts the workflow when Notion events occur
+Npm,Consume NPM registry API
+Odoo,Consume Odoo API
+Okta,Use the Okta API
+One Simple API,A toolbox of no-code utilities
+OpenAI,Consume Open AI
+OpenThesaurus,Get synonmns for German words using the OpenThesaurus API
+OpenWeatherMap,Gets current and future weather information
+Orbit,Consume Orbit API
+Oura,Consume Oura API
+Paddle,Consume Paddle API
+PagerDuty,Consume PagerDuty API
+PayPal,Consume PayPal API
+PayPal Trigger,Handle PayPal events via webhooks
+Peekalink,Consume the Peekalink API
+Perplexity,Interact with the Perplexity API to generate AI responses with citations
+Phantombuster,Consume Phantombuster API
+Philips Hue,Consume Philips Hue API
+Pipedrive,Create and edit data in Pipedrive
+Pipedrive Trigger,Starts the workflow when Pipedrive events occur
+Plivo,Send SMS/MMS messages or make phone calls
+PostBin,Consume PostBin API
+Postgres,"Get, add and update data in Postgres"
+Postgres,"Get, add and update data in Postgres"
+Postgres Trigger,Listens to Postgres messages
+PostHog,Consume PostHog API
+Postmark Trigger,Starts the workflow when Postmark events occur
+ProfitWell,Consume ProfitWell API
+Pushbullet,Consume Pushbullet API
+Pushcut,Consume Pushcut API
+Pushcut Trigger,Starts the workflow when Pushcut events occur
+Pushover,Consume Pushover API
+QuestDB,"Get, add and update data in QuestDB"
+Quick Base,Integrate with the Quick Base RESTful API
+QuickBooks Online,Consume the QuickBooks Online API
+QuickChart,Create a chart via QuickChart
+RabbitMQ,Sends messages to a RabbitMQ topic
+RabbitMQ Trigger,Listens to RabbitMQ messages
+Raindrop,Consume the Raindrop API
+Read Binary File,Reads a binary file from disk
+Read Binary Files,Reads binary files from disk
+Read PDF,Reads a PDF and extracts its content
+Reddit,Consume the Reddit API
+Redis,"Get, send and update data in Redis"
+Redis Trigger,Subscribe to redis channel
+Rename Keys,Update item field names
+Respond to Webhook,Returns data for Webhook
+RocketChat,Consume RocketChat API
+RSS Read,Reads data from an RSS Feed
+RSS Feed Trigger,Starts a workflow when an RSS feed is updated
+Rundeck,Manage Rundeck API
+S3,Sends data to any S3-compatible service
+Salesforce,Consume Salesforce API
+Salesforce Trigger,Fetches data from Salesforce and starts the workflow on specified polling intervals.
+Salesmate,Consume Salesmate API
+Schedule Trigger,Triggers the workflow on a given schedule
+SeaTable,Consume the SeaTable API
+SeaTable,Consume the SeaTable API
+SeaTable Trigger,Starts the workflow when SeaTable events occur
+SeaTable Trigger,Starts the workflow when SeaTable events occur
+SecurityScorecard,Consume SecurityScorecard API
+Segment,Consume Segment API
+SendGrid,Consume SendGrid API
+Sendy,Consume Sendy API
+Sentry.io,Consume Sentry.io API
+ServiceNow,Consume ServiceNow API
+Edit Fields (Set),"Modify, add, or remove item fields"
+Set,Sets values on items and optionally remove other values
+Shopify,Consume Shopify API
+Shopify Trigger,Handle Shopify events via webhooks
+SIGNL4,Consume SIGNL4 API
+Simulate,Simulate a node
+Simulate Trigger,Simulate a trigger node
+Slack,Consume Slack API
+Slack,Consume Slack API
+Slack Trigger,Handle Slack events via webhooks
+seven,Send SMS and make text-to-speech calls
+Snowflake,"Get, add and update data in Snowflake"
+Loop Over Items (Split in Batches),Split data into batches and iterate over each batch
+Split In Batches,Split data into batches and iterate over each batch
+Split In Batches,Split data into batches and iterate over each batch
+Splunk,Consume the Splunk Enterprise API
+Splunk,Consume the Splunk Enterprise API
+Spontit,Consume Spontit API
+Spotify,Access public song data via the Spotify API
+Spreadsheet File,"Reads and writes data from a spreadsheet file like CSV, XLS, ODS, etc"
+Spreadsheet File,"Reads and writes data from a spreadsheet file like CSV, XLS, ODS, etc"
+SSE Trigger,Triggers the workflow when Server-Sent Events occur
+SSH,Execute commands via SSH
+Stackby,"Read, write, and delete data in Stackby"
+Start,Starts the workflow execution from this node
+Stop and Error,Throw an error in the workflow
+Storyblok,Consume Storyblok API
+Strapi,Consume Strapi API
+Strava,Consume Strava API
+Strava Trigger,Starts the workflow when Strava events occur
+Stripe,Consume the Stripe API
+Stripe Trigger,Handle Stripe events via webhooks
+Supabase,"Add, get, delete and update data in a table"
+SurveyMonkey Trigger,Starts the workflow when Survey Monkey events occur
+Switch,Route items depending on defined expression or rules
+Switch,Route items depending on defined expression or rules
+Switch,Route items depending on defined expression or rules
+SyncroMSP,Gets data from SyncroMSP
+Taiga,Consume Taiga API
+Taiga Trigger,Handle Taiga events via webhook
+Tapfiliate,Consume Tapfiliate API
+Telegram,Sends data to Telegram
+Telegram Trigger,Starts the workflow on a Telegram update
+TheHive 5,Consume TheHive 5 API
+TheHive 5 Trigger,Starts the workflow when TheHive events occur
+TheHive,Consume TheHive API
+TheHive Trigger,Starts the workflow when TheHive events occur
+TimescaleDB,Add and update data in TimescaleDB
+Todoist,Consume Todoist API
+Todoist,Consume Todoist API
+Toggl Trigger,Starts the workflow when Toggl events occur
+TOTP,Generate a time-based one-time password
+TravisCI,Consume TravisCI API
+Trello,"Create, change and delete boards and cards"
+Trello Trigger,Starts the workflow when Trello events occur
+Twake,Consume Twake API
+Twilio,Send SMS and WhatsApp messages or make phone calls
+Twilio Trigger,Starts the workflow on a Twilio update
+Twist,Consume Twist API
+X (Formerly Twitter),"Post, like, and search tweets, send messages, search users, and add users to lists"
+X (Formerly Twitter),Consume Twitter API
+Typeform Trigger,Starts the workflow on a Typeform form submission
+Unleashed Software,Consume Unleashed Software API
+Uplead,Consume Uplead API
+uProc,Consume uProc API
+UptimeRobot,Consume UptimeRobot API
+urlscan.io,Provides various utilities for monitoring websites like health checks or screenshots
+Vero,Consume Vero API
+Venafi TLS Protect Cloud,Consume Venafi TLS Protect Cloud API
+Venafi TLS Protect Cloud Trigger,Starts the workflow when Venafi events occur
+Venafi TLS Protect Datacenter,Consume Venafi TLS Protect Datacenter
+Vonage,Consume Vonage API
+Wait,Wait before continue with execution
+Webflow,Consume the Webflow API
+Webflow,Consume the Webflow API
+Webflow Trigger,Handle Webflow events via webhooks
+Webflow Trigger,Handle Webflow events via webhooks
+Webhook,Starts the workflow when a webhook is called
+Wekan,Consume Wekan API
+WhatsApp Trigger,Handle WhatsApp events via webhooks
+WhatsApp Business Cloud,Access WhatsApp API
+Wise,Consume the Wise API
+Wise Trigger,Handle Wise events via webhooks
+WooCommerce,Consume WooCommerce API
+WooCommerce Trigger,Handle WooCommerce events via webhooks
+Wordpress,Consume Wordpress API
+Workable Trigger,Starts the workflow when Workable events occur
+Workflow Trigger,"Triggers based on various lifecycle events, like when a workflow is activated"
+Write Binary File,Writes a binary file to disk
+Wufoo Trigger,Handle Wufoo events via webhooks
+Xero,Consume Xero API
+XML,Convert data from and to XML
+Yourls,Consume Yourls API
+Zammad,Consume the Zammad API
+Zendesk,Consume Zendesk API
+Zendesk Trigger,Handle Zendesk events via webhooks
+Zoho CRM,Consume Zoho CRM API
+Zoom,Consume Zoom API
+Zulip,Consume Zulip API
+Aggregate,Combine a field from many items into a list in a single item
+Limit,Restrict the number of items
+Remove Duplicates,Delete items with matching field values
+Remove Duplicates,Delete items with matching field values
+Split Out,Turn a list inside item(s) into separate items
+Sort,Change items order
+Summarize,"Sum, count, max, etc. across items"
+Anthropic,Interact with Anthropic AI models
+Google Gemini,Interact with Google Gemini AI models
+OpenAI,"Message an assistant or GPT, analyze images, generate audio, etc."
+AI Agent,Generates an action plan and executes it. Can use external tools.
+AI Agent,Generates an action plan and executes it. Can use external tools.
+AI Agent Tool,Generates an action plan and executes it. Can use external tools.
+OpenAI Assistant,Utilizes Assistant API from Open AI.
+Summarization Chain,Transforms text into a concise summary
+Summarization Chain,Transforms text into a concise summary
+Basic LLM Chain,A simple chain to prompt a large language model
+Question and Answer Chain,Answer questions about retrieved documents
+Sentiment Analysis,Analyze the sentiment of your text
+Information Extractor,Extract information from text in a structured format
+Text Classifier,Classify your text into distinct categories
+LangChain Code,LangChain Code Node
+Default Data Loader,Load data from previous step in the workflow
+Binary Input Loader,Use binary data from a previous step in the workflow
+GitHub Document Loader,Use GitHub data as input to this chain
+JSON Input Loader,Use JSON data from a previous step in the workflow
+Embeddings Cohere,Use Cohere Embeddings
+Embeddings AWS Bedrock,Use Embeddings AWS Bedrock
+Embeddings Azure OpenAI,Use Embeddings Azure OpenAI
+Embeddings Google Gemini,Use Google Gemini Embeddings
+Embeddings Google Vertex,Use Google Vertex Embeddings
+Embeddings Hugging Face Inference,Use HuggingFace Inference Embeddings
+Embeddings Mistral Cloud,Use Embeddings Mistral Cloud
+Embeddings OpenAI,Use Embeddings OpenAI
+Embeddings Ollama,Use Ollama Embeddings
+Anthropic Chat Model,Language Model Anthropic
+Azure OpenAI Chat Model,For advanced usage with an AI chain
+AWS Bedrock Chat Model,Language Model AWS Bedrock
+Cohere Chat Model,For advanced usage with an AI chain
+DeepSeek Chat Model,For advanced usage with an AI chain
+Google Gemini Chat Model,Chat Model Google Gemini
+Google Vertex Chat Model,Chat Model Google Vertex
+Groq Chat Model,Language Model Groq
+Mistral Cloud Chat Model,For advanced usage with an AI chain
+Ollama Chat Model,Language Model Ollama
+OpenRouter Chat Model,For advanced usage with an AI chain
+Vercel AI Gateway Chat Model,For advanced usage with an AI chain via Vercel AI Gateway
+xAI Grok Chat Model,For advanced usage with an AI chain
+OpenAI Chat Model,For advanced usage with an AI chain
+OpenAI Model,For advanced usage with an AI chain
+Cohere Model,Language Model Cohere
+Ollama Model,Language Model Ollama
+Hugging Face Inference Model,Language Model HuggingFaceInference
+MCP Client Tool,Connect tools from an MCP Server
+MCP Server Trigger,Expose n8n tools as an MCP Server endpoint
+Simple Memory,"Stores in n8n memory, so no credentials required"
+Motorhead,Use Motorhead Memory
+Postgres Chat Memory,Stores the chat history in Postgres table.
+MongoDB Chat Memory,Stores the chat history in MongoDB collection.
+Redis Chat Memory,Stores the chat history in Redis.
+Chat Memory Manager,Manage chat messages memory and use it in the workflow
+Chat Messages Retriever,Retrieve chat messages from memory and use them in the workflow
+Xata,Use Xata Memory
+Zep,Use Zep Memory
+Auto-fixing Output Parser,"Deprecated, use structured output parser"
+Item List Output Parser,Return the results as separate items
+Structured Output Parser,Return data in a defined JSON format
+Reranker Cohere,Use Cohere Reranker to reorder documents after retrieval from a vector store by relevance to the given query.
+Contextual Compression Retriever,Enhances document similarity search by contextual compression.
+Vector Store Retriever,Use a Vector Store as Retriever
+MultiQuery Retriever,"Automates prompt tuning, generates diverse queries and expands document pool for enhanced retrieval."
+Workflow Retriever,Use an n8n Workflow as Retriever
+Character Text Splitter,Split text into chunks by characters
+Recursive Character Text Splitter,"Split text into chunks by characters recursively, recommended for most use cases"
+Token Splitter,Split text into chunks by tokens
+Calculator,Make it easier for AI agents to perform arithmetic
+Code Tool,Write a tool in JS or Python
+HTTP Request Tool,Makes an HTTP request and returns the response data
+SearXNG,Search in SearXNG
+SerpApi (Google Search),Search in Google using SerpAPI
+Think Tool,Invite the AI agent to do some thinking
+Vector Store Question Answer Tool,Answer questions with a vector store
+Wikipedia,Search in Wikipedia
+Wolfram|Alpha,Connects to WolframAlpha's computational intelligence engine.
+Call n8n Workflow Tool,Uses another n8n workflow as a tool. Allows packaging any n8n node(s) as a tool.
+Call n8n Workflow Tool,Uses another n8n workflow as a tool. Allows packaging any n8n node(s) as a tool.
+Manual Chat Trigger,Runs the flow on new manual chat message
+Chat Trigger,Runs the workflow when an n8n generated webchat is submitted
+Respond to Chat,Send a message to a chat
+Simple Vector Store,"The easiest way to experiment with vector stores, without external setup."
+In Memory Vector Store Insert,Insert data into an in-memory vector store
+In Memory Vector Store Load,Load embedded data from an in-memory vector store
+Milvus Vector Store,Work with your data in Milvus Vector Store
+MongoDB Atlas Vector Store,Work with your data in MongoDB Atlas Vector Store
+Postgres PGVector Store,Work with your data in Postgresql with the PGVector extension
+Pinecone Vector Store,Work with your data in Pinecone Vector Store
+Pinecone: Insert,Insert data into Pinecone Vector Store index
+Pinecone: Load,Load data from Pinecone Vector Store index
+Qdrant Vector Store,Work with your data in a Qdrant collection
+Supabase Vector Store,Work with your data in Supabase Vector Store
+Supabase: Insert,Insert data into Supabase Vector Store index [https://supabase.com/docs/guides/ai/langchain]
+Supabase: Load,Load data from Supabase Vector Store index
+Weaviate Vector Store,Work with your data in a Weaviate Cluster
+Zep Vector Store,Work with your data in Zep Vector Store
+Zep Vector Store: Insert,Insert data into Zep Vector Store index
+Zep Vector Store: Load,Load data from Zep Vector Store index
+Tool Executor,Node to execute tools without an AI Agent
+Model Selector,Use this node to select one of the connected models to this node based on workflow data
+Youtube Transcript,Get Transcript of a youtube video
+Action Network Tool,Consume the Action Network API
+ActiveCampaign Tool,Create and edit data in ActiveCampaign
+Adalo Tool,Consume Adalo API
+Affinity Tool,Consume Affinity API
+Agile CRM Tool,Consume Agile CRM API
+Airtable Tool,"Read, update, write and delete data from Airtable"
+Airtop Tool,Scrape and control any site with Airtop
+AMQP Sender Tool,"Sends a raw-message via AMQP 1.0, executed once per item"
+APITemplate.io Tool,Consume the APITemplate.io API
+Asana Tool,Consume Asana REST API
+Autopilot Tool,Consume Autopilot API
+AWS Lambda Tool,Invoke functions on AWS Lambda
+AWS SNS Tool,Sends data to AWS SNS
+AWS S3 Tool,Sends data to AWS S3
+AWS SES Tool,Sends data to AWS SES
+AWS Textract Tool,Sends data to Amazon Textract
+AWS Transcribe Tool,Sends data to AWS Transcribe
+BambooHR Tool,Consume BambooHR API
+Baserow Tool,Consume the Baserow API
+Beeminder Tool,Consume Beeminder API
+Bitly Tool,Consume Bitly API
+Bitwarden Tool,Consume the Bitwarden API
+Brandfetch Tool,Consume Brandfetch API
+Bubble Tool,Consume the Bubble Data API
+Chargebee Tool,Retrieve data from Chargebee API
+CircleCI Tool,Consume CircleCI API
+Webex by Cisco Tool,Consume the Cisco Webex API
+Cloudflare Tool,Consume Cloudflare API
+Clearbit Tool,Consume Clearbit API
+ClickUp Tool,Consume ClickUp API (Beta)
+Clockify Tool,Consume Clockify REST API
+Cockpit Tool,Consume Cockpit API
+Coda Tool,Consume Coda API
+CoinGecko Tool,Consume CoinGecko API
+Compression Tool,Compress and decompress files
+Contentful Tool,Consume Contentful API
+ConvertKit Tool,Consume ConvertKit API
+Copper Tool,Consume the Copper API
+CrateDB Tool,Add and update data in CrateDB
+crowd.dev Tool,crowd.dev is an open-source suite of community and data tools built to unlock community-led growth for your organization.
+Crypto Tool,Provide cryptographic utilities
+Customer.io Tool,Consume Customer.io API
+Data table Tool,Permanently save data across workflow executions in a table
+Date & Time Tool,Manipulate date and time values
+DeepL Tool,Translate data using DeepL
+Demio Tool,Consume the Demio API
+DHL Tool,Consume DHL API
+Discord Tool,Sends data to Discord
+Discourse Tool,Consume Discourse API
+Drift Tool,Consume Drift API
+Dropbox Tool,Access data on Dropbox
+Dropcontact Tool,Find B2B emails and enrich contacts
+E-goi Tool,Consume E-goi API
+Elasticsearch Tool,Consume the Elasticsearch API
+Elastic Security Tool,Consume the Elastic Security API
+Email Trigger (IMAP) Tool,Triggers the workflow when a new email is received
+Send Email Tool,Sends an email using SMTP protocol
+Emelia Tool,Consume the Emelia API
+ERPNext Tool,Consume ERPNext API
+Execute Command Tool,Executes a command on the host
+Facebook Graph API Tool,Interacts with Facebook using the Graph API
+FileMaker Tool,Retrieve data from the FileMaker data API
+Freshdesk Tool,Consume Freshdesk API
+Freshservice Tool,Consume the Freshservice API
+Freshworks CRM Tool,Consume the Freshworks CRM API
+GetResponse Tool,Consume GetResponse API
+Ghost Tool,Consume Ghost API
+Git Tool,Control git.
+GitHub Tool,Consume GitHub API
+GitLab Tool,Retrieve data from GitLab API
+Gong Tool,Interact with Gong API
+Google Ads Tool,Use the Google Ads API
+Google Analytics Tool,Use the Google Analytics API
+Google BigQuery Tool,Consume Google BigQuery API
+Google Books Tool,Read data from Google Books
+Google Calendar Tool,Consume Google Calendar API
+Google Chat Tool,Consume Google Chat API
+Google Cloud Natural Language Tool,Consume Google Cloud Natural Language API
+Google Cloud Storage Tool,Use the Google Cloud Storage API
+Google Contacts Tool,Consume Google Contacts API
+Google Docs Tool,Consume Google Docs API.
+Google Drive Tool,Access data on Google Drive
+Google Cloud Firestore Tool,Interact with Google Firebase - Cloud Firestore API
+Google Cloud Realtime Database Tool,Interact with Google Firebase - Realtime Database API
+Gmail Tool,Consume the Gmail API
+Google Workspace Admin Tool,Consume Google Workspace Admin API
+Google Business Profile Tool,Consume Google Business Profile API
+Google Perspective Tool,Consume Google Perspective API
+Google Sheets Tool,"Read, update and write data to Google Sheets"
+Google Slides Tool,Consume the Google Slides API
+Google Tasks Tool,Consume Google Tasks API
+Google Translate Tool,Translate data using Google Translate
+YouTube Tool,Consume YouTube API
+Gotify Tool,Consume Gotify API
+GoToWebinar Tool,Consume the GoToWebinar API
+Grafana Tool,Consume the Grafana API
+GraphQL Tool,Makes a GraphQL request and returns the received data
+Grist Tool,Consume the Grist API
+Hacker News Tool,Consume Hacker News API
+HaloPSA Tool,Consume HaloPSA API
+Harvest Tool,Access data on Harvest
+Help Scout Tool,Consume Help Scout API
+HighLevel Tool,Consume HighLevel API v2
+Home Assistant Tool,Consume Home Assistant API
+HTTP Request Tool,Makes an HTTP request and returns the response data
+HubSpot Tool,Consume HubSpot API
+Humantic AI Tool,Consume Humantic AI API
+Hunter Tool,Consume Hunter API
+Intercom Tool,Consume Intercom API
+Invoice Ninja Tool,Consume Invoice Ninja API
+Iterable Tool,Consume Iterable API
+Jenkins Tool,Consume Jenkins API
+Jina AI Tool,Interact with Jina AI API
+Jira Software Tool,Consume Jira Software API
+JWT Tool,JWT
+Kafka Tool,Sends messages to a Kafka topic
+Keap Tool,Consume Keap API
+Kitemaker Tool,Consume the Kitemaker GraphQL API
+KoBoToolbox Tool,Work with KoBoToolbox forms and submissions
+Ldap Tool,Interact with LDAP servers
+Lemlist Tool,Consume the Lemlist API
+Line Tool,Consume Line API
+Linear Tool,Consume Linear API
+LingvaNex Tool,Consume LingvaNex API
+LinkedIn Tool,Consume LinkedIn API
+LoneScale Tool,"Create List, add / delete items"
+Magento 2 Tool,Consume Magento API
+Mailcheck Tool,Consume Mailcheck API
+Mailchimp Tool,Consume Mailchimp API
+MailerLite Tool,Consume Mailer Lite API
+Mailgun Tool,Sends an email via Mailgun
+Mailjet Tool,Consume Mailjet API
+Mandrill Tool,Consume Mandrill API
+Marketstack Tool,Consume Marketstack API
+Matrix Tool,Consume Matrix API
+Mattermost Tool,Sends data to Mattermost
+Mautic Tool,Consume Mautic API
+Medium Tool,Consume Medium API
+MessageBird Tool,Sends SMS via MessageBird
+Metabase Tool,Use the Metabase API
+Microsoft Dynamics CRM Tool,Consume Microsoft Dynamics CRM API
+Microsoft Entra ID Tool,Interact with Microsoft Entra ID API
+Microsoft Excel 365 Tool,Consume Microsoft Excel API
+Microsoft Graph Security Tool,Consume the Microsoft Graph Security API
+Microsoft OneDrive Tool,Consume Microsoft OneDrive API
+Microsoft Outlook Tool,Consume Microsoft Outlook API
+Microsoft SharePoint Tool,Interact with Microsoft SharePoint API
+Microsoft SQL Tool,"Get, add and update data in Microsoft SQL"
+Microsoft Teams Tool,Consume Microsoft Teams API
+Microsoft To Do Tool,Consume Microsoft To Do API.
+MISP Tool,Consume the MISP API
+Mistral AI Tool,Consume Mistral AI API
+Mocean Tool,Send SMS and voice messages via Mocean
+Monday.com Tool,Consume Monday.com API
+MongoDB Tool,"Find, insert and update documents in MongoDB"
+Monica CRM Tool,Consume the Monica CRM API
+MQTT Tool,Push messages to MQTT
+MSG91 Tool,Sends transactional SMS via MSG91
+MySQL Tool,"Get, add and update data in MySQL"
+NASA Tool,Retrieve data from the NASA API
+Netlify Tool,Consume Netlify API
+Nextcloud Tool,Access data on Nextcloud
+NocoDB Tool,"Read, update, write and delete data from NocoDB"
+Brevo Tool,Consume Brevo API
+Onfleet Tool,Consume Onfleet API
+Notion Tool,Consume Notion API
+Npm Tool,Consume NPM registry API
+Odoo Tool,Consume Odoo API
+Okta Tool,Use the Okta API
+One Simple API Tool,A toolbox of no-code utilities
+OpenThesaurus Tool,Get synonmns for German words using the OpenThesaurus API
+OpenWeatherMap Tool,Gets current and future weather information
+Oura Tool,Consume Oura API
+Paddle Tool,Consume Paddle API
+PagerDuty Tool,Consume PagerDuty API
+Peekalink Tool,Consume the Peekalink API
+Perplexity Tool,Interact with the Perplexity API to generate AI responses with citations
+Phantombuster Tool,Consume Phantombuster API
+Philips Hue Tool,Consume Philips Hue API
+Pipedrive Tool,Create and edit data in Pipedrive
+Plivo Tool,Send SMS/MMS messages or make phone calls
+PostBin Tool,Consume PostBin API
+Postgres Tool,"Get, add and update data in Postgres"
+PostHog Tool,Consume PostHog API
+ProfitWell Tool,Consume ProfitWell API
+Pushbullet Tool,Consume Pushbullet API
+Pushcut Tool,Consume Pushcut API
+Pushover Tool,Consume Pushover API
+QuestDB Tool,"Get, add and update data in QuestDB"
+Quick Base Tool,Integrate with the Quick Base RESTful API
+QuickBooks Online Tool,Consume the QuickBooks Online API
+QuickChart Tool,Create a chart via QuickChart
+RabbitMQ Tool,Sends messages to a RabbitMQ topic
+Raindrop Tool,Consume the Raindrop API
+Reddit Tool,Consume the Reddit API
+Redis Tool,"Get, send and update data in Redis"
+RocketChat Tool,Consume RocketChat API
+RSS Read Tool,Reads data from an RSS Feed
+Rundeck Tool,Manage Rundeck API
+S3 Tool,Sends data to any S3-compatible service
+Salesforce Tool,Consume Salesforce API
+Salesmate Tool,Consume Salesmate API
+SeaTable Tool,Consume the SeaTable API
+SeaTable Tool,Consume the SeaTable API
+SecurityScorecard Tool,Consume SecurityScorecard API
+Segment Tool,Consume Segment API
+SendGrid Tool,Consume SendGrid API
+Sendy Tool,Consume Sendy API
+Sentry.io Tool,Consume Sentry.io API
+ServiceNow Tool,Consume ServiceNow API
+Shopify Tool,Consume Shopify API
+SIGNL4 Tool,Consume SIGNL4 API
+Slack Tool,Consume Slack API
+seven Tool,Send SMS and make text-to-speech calls
+Snowflake Tool,"Get, add and update data in Snowflake"
+Splunk Tool,Consume the Splunk Enterprise API
+Spontit Tool,Consume Spontit API
+Spotify Tool,Access public song data via the Spotify API
+Stackby Tool,"Read, write, and delete data in Stackby"
+Storyblok Tool,Consume Storyblok API
+Strapi Tool,Consume Strapi API
+Strava Tool,Consume Strava API
+Stripe Tool,Consume the Stripe API
+Supabase Tool,"Add, get, delete and update data in a table"
+SyncroMSP Tool,Gets data from SyncroMSP
+Taiga Tool,Consume Taiga API
+Tapfiliate Tool,Consume Tapfiliate API
+Telegram Tool,Sends data to Telegram
+TheHive 5 Tool,Consume TheHive 5 API
+TheHive Tool,Consume TheHive API
+TimescaleDB Tool,Add and update data in TimescaleDB
+Todoist Tool,Consume Todoist API
+TOTP Tool,Generate a time-based one-time password
+TravisCI Tool,Consume TravisCI API
+Trello Tool,"Create, change and delete boards and cards"
+Twake Tool,Consume Twake API
+Twilio Tool,Send SMS and WhatsApp messages or make phone calls
+Twist Tool,Consume Twist API
+X (Formerly Twitter) Tool,"Post, like, and search tweets, send messages, search users, and add users to lists"
+Unleashed Software Tool,Consume Unleashed Software API
+Uplead Tool,Consume Uplead API
+uProc Tool,Consume uProc API
+UptimeRobot Tool,Consume UptimeRobot API
+urlscan.io Tool,Provides various utilities for monitoring websites like health checks or screenshots
+Vero Tool,Consume Vero API
+Venafi TLS Protect Cloud Tool,Consume Venafi TLS Protect Cloud API
+Venafi TLS Protect Datacenter Tool,Consume Venafi TLS Protect Datacenter
+Vonage Tool,Consume Vonage API
+Webflow Tool,Consume the Webflow API
+Wekan Tool,Consume Wekan API
+WhatsApp Business Cloud Tool,Access WhatsApp API
+WooCommerce Tool,Consume WooCommerce API
+Wordpress Tool,Consume Wordpress API
+Xero Tool,Consume Xero API
+Yourls Tool,Consume Yourls API
+Zammad Tool,Consume the Zammad API
+Zendesk Tool,Consume Zendesk API
+Zoho CRM Tool,Consume Zoho CRM API
+Zoom Tool,Consume Zoom API
+Zulip Tool,Consume Zulip API
+Anthropic Tool,Interact with Anthropic AI models
+Google Gemini Tool,Interact with Google Gemini AI models
