@@ -6,7 +6,7 @@
 > **Avatar**: Dev/creator frustrated with ugly AI designs
 > **Stakes**: Keep wasting time on garbage UIs
 
-[SYNC: 0:00]  <!-- Audio starts at 0:00 - use this if video has no audio or different audio -->
+[SYNC: -3.5]  <!-- Audio sync offset: -3.5s (external audio starts 3.5s later than video) -->
 
 ---
 

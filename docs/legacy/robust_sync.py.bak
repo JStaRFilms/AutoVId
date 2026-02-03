@@ -1,0 +1,253 @@
+# ARCHIVED: 2026-02-03
+# REASON: Replaced by hierarchical_sync.py (see src/scripts/hierarchical_sync.py)
+# ISSUES: Memory OOM on 60min files, false positives on large offsets
+# 
+# ORIGINAL IMPLEMENTATION NOTES:
+# - Used simple start-point detection which failed for long recordings
+# - Didn't handle large offsets (0-15 minutes) effectively
+# - No coarse-to-fine strategy
+# - Memory inefficient for 60-minute files
+#
+# REPLACEMENT:
+# The new hierarchical_sync.py implements:
+# - Hierarchical envelope correlation (coarse 100Hz → fine 48kHz)
+# - Memory efficient random-access reads
+# - Proper confidence scoring with PNR
+# - Robust edge case handling
+
+#!/usr/bin/env python3
+"""
+ROBUST AUDIO SYNC - Start-Point Detection
+Finds where the audio recording ACTUALLY starts relative to video.
+"""
+
+import sys
+import subprocess
+import numpy as np
+import librosa
+from scipy import signal
+import os
+
+def get_duration(file_path):
+    """Get file duration using ffprobe."""
+    cmd = [
+        'ffprobe', '-v', 'error', 
+        '-show_entries', 'format=duration',
+        '-of', 'default=noprint_wrappers=1:nokey=1',
+        file_path
+    ]
+    return float(subprocess.check_output(cmd).decode().strip())
+
+def extract_audio_chunk(file_path, start_time, duration, output_path, sr=22050):
+    """Extract audio chunk from file."""
+    cmd = [
+        'ffmpeg', '-y',
+        '-ss', str(start_time),
+        '-t', str(duration),
+        '-i', file_path,
+        '-vn', '-ac', '1', '-ar', str(sr),
+        output_path
+    ]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    return output_path
+
+def find_audio_start(audio_path, threshold=0.02):
+    """Find when actual speech/content starts in audio file."""
+    # Extract first 5 minutes
+    temp_wav = "output/temp/audio_start.wav"
+    os.makedirs("output/temp", exist_ok=True)
+    extract_audio_chunk(audio_path, 0, 300, temp_wav)
+    
+    y, sr = librosa.load(temp_wav, sr=22050)
+    
+    # Calculate RMS energy
+    rms = librosa.feature.rms(y=y, hop_length=512)[0]
+    
+    # Find first point where energy exceeds threshold for sustained period
+    above_threshold = rms > threshold
+    
+    # Look for at least 2 seconds of sustained audio
+    sustained_samples = int(2 * sr / 512)  # 2 seconds in RMS frames
+    
+    for i in range(len(above_threshold) - sustained_samples):
+        if np.all(above_threshold[i:i+sustained_samples]):
+            start_time = (i * 512) / sr
+            os.unlink(temp_wav)
+            return start_time
+    
+    os.unlink(temp_wav)
+    return 0
+
+def find_video_start(video_path, threshold=0.02):
+    """Find when actual speech/content starts in video audio."""
+    # Extract first 5 minutes of video audio
+    temp_wav = "output/temp/video_start.wav"
+    os.makedirs("output/temp", exist_ok=True)
+    extract_audio_chunk(video_path, 0, 300, temp_wav)
+    
+    y, sr = librosa.load(temp_wav, sr=22050)
+    
+    # Calculate RMS energy
+    rms = librosa.feature.rms(y=y, hop_length=512)[0]
+    
+    # Find first point where energy exceeds threshold for sustained period
+    above_threshold = rms > threshold
+    sustained_samples = int(2 * sr / 512)
+    
+    for i in range(len(above_threshold) - sustained_samples):
+        if np.all(above_threshold[i:i+sustained_samples]):
+            start_time = (i * 512) / sr
+            os.unlink(temp_wav)
+            return start_time
+    
+    os.unlink(temp_wav)
+    return 0
+
+def find_sync_by_matching(video_path, audio_path, video_start, audio_start, search_window=120):
+    """
+    Match audio content to find exact sync point.
+    Takes a chunk from where audio starts, searches video for where it appears.
+    """
+    os.makedirs("output/temp", exist_ok=True)
+    
+    # Extract audio chunk (30 seconds from where audio starts)
+    audio_chunk_path = "output/temp/audio_search.wav"
+    extract_audio_chunk(audio_path, audio_start, 30, audio_chunk_path)
+    
+    # Extract video audio search space (from video start, for search_window duration)
+    video_chunk_path = "output/temp/video_search.wav"
+    extract_audio_chunk(video_path, video_start, search_window, video_chunk_path)
+    
+    # Load both
+    audio_chunk, sr = librosa.load(audio_chunk_path, sr=22050)
+    video_chunk, _ = librosa.load(video_chunk_path, sr=22050)
+    
+    # Normalize
+    audio_chunk = (audio_chunk - np.mean(audio_chunk)) / (np.std(audio_chunk) + 1e-9)
+    video_chunk = (video_chunk - np.mean(video_chunk)) / (np.std(video_chunk) + 1e-9)
+    
+    # Cross-correlate to find where audio_chunk appears in video_chunk
+    correlation = signal.correlate(video_chunk, audio_chunk, mode='valid')
+    
+    # Find peak
+    peak_idx = np.argmax(correlation)
+    offset_samples = peak_idx
+    offset_seconds = offset_samples / sr
+    
+    # Confidence
+    confidence = np.max(correlation) / (np.mean(np.abs(correlation)) + 1e-9)
+    
+    # Cleanup
+    os.unlink(audio_chunk_path)
+    os.unlink(video_chunk_path)
+    
+    return offset_seconds, confidence
+
+def main():
+    if len(sys.argv) < 3:
+        print("Usage: python robust_sync.py <video_file> <audio_file> [output_file]")
+        print("\nExample:")
+        print('  python robust_sync.py "camera.mp4" "external.m4a" "synced.mp4"')
+        sys.exit(1)
+
+    video_path = sys.argv[1]
+    audio_path = sys.argv[2]
+    output_path = sys.argv[3] if len(sys.argv) > 3 else "output/synced.mp4"
+    
+    print("=" * 70)
+    print("ROBUST AUDIO SYNC - Start-Point Detection")
+    print("=" * 70)
+    
+    print("\n[1/4] Analyzing file durations...")
+    dur_vid = get_duration(video_path)
+    dur_aud = get_duration(audio_path)
+    
+    print(f"  Video duration: {dur_vid:.1f}s ({dur_vid/60:.1f} minutes)")
+    print(f"  Audio duration: {dur_aud:.1f}s ({dur_aud/60:.1f} minutes)")
+    
+    print("\n[2/4] Finding when content actually starts in each file...")
+    
+    video_content_start = find_video_start(video_path)
+    audio_content_start = find_audio_start(audio_path)
+    
+    print(f"  Video content starts at: {video_content_start:.2f}s")
+    print(f"  Audio content starts at: {audio_content_start:.2f}s")
+    
+    print("\n[3/4] Matching audio content to video...")
+    print("  (Searching for where the audio chunk appears in the video)")
+    
+    # Search for audio content in video, starting from where each has content
+    match_offset, confidence = find_sync_by_matching(
+        video_path, audio_path,
+        video_content_start, audio_content_start,
+        search_window=180  # Search first 3 minutes of video
+    )
+    
+    print(f"  Audio content found at video position: {match_offset:.2f}s")
+    print(f"  Confidence: {confidence:.1f}")
+    
+    # Calculate the actual offset
+    # If audio content (starting at audio_content_start) matches video at (video_content_start + match_offset)
+    # Then the offset is: (video_content_start + match_offset) - audio_content_start
+    actual_offset = (video_content_start + match_offset) - audio_content_start
+    
+    print(f"\n  CALCULATED OFFSET: {actual_offset:.2f}s")
+    print(f"  Interpretation: Audio lags video by {actual_offset:.2f}s")
+    
+    print("\n[4/4] Generating synced video...")
+    
+    if actual_offset > 0:
+        # Audio started later - skip beginning of video
+        print(f"  → Audio started {actual_offset:.2f}s AFTER video")
+        print(f"  → Skipping first {actual_offset:.2f}s of video")
+        
+        cmd = [
+            'ffmpeg', '-y',
+            '-ss', f'{actual_offset:.3f}',
+            '-i', video_path,
+            '-i', audio_path,
+            '-map', '0:v:0',
+            '-map', '1:a:0',
+            '-c:v', 'copy',
+            '-c:a', 'aac',
+            '-b:a', '192k',
+            output_path
+        ]
+    else:
+        # Audio started earlier - skip beginning of audio
+        skip_audio = abs(actual_offset)
+        print(f"  → Audio started {skip_audio:.2f}s BEFORE video")
+        print(f"  → Skipping first {skip_audio:.2f}s of audio")
+        
+        cmd = [
+            'ffmpeg', '-y',
+            '-i', video_path,
+            '-ss', f'{skip_audio:.3f}',
+            '-i', audio_path,
+            '-map', '0:v:0',
+            '-map', '1:a:0',
+            '-c:v', 'copy',
+            '-c:a', 'aac',
+            '-b:a', '192k',
+            output_path
+        ]
+    
+    # Execute FFmpeg
+    print("\n  Running FFmpeg...")
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    
+    print("\n" + "=" * 70)
+    if result.returncode == 0:
+        print(f"✓ SUCCESS!")
+        print(f"  Synced video saved to: {output_path}")
+        print(f"\n  Offset for script: [SYNC: {actual_offset:.2f}]")
+        print(f"\n  IMPORTANT: Watch the output and verify sync is correct!")
+        print(f"  If audio is still off, the detection may have failed.")
+    else:
+        print(f"✗ FFmpeg ERROR:")
+        print(result.stderr)
+        sys.exit(1)
+    print("=" * 70)
+
+if __name__ == '__main__':
+    main()
