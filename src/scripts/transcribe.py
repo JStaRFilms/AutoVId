@@ -14,6 +14,13 @@ from dataclasses import dataclass, asdict
 from typing import List, Optional
 from pathlib import Path
 
+# Load environment variables from .env file
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass  # dotenv not installed, will try environment variables only
+
 
 @dataclass
 class WordTimestamp:
@@ -101,10 +108,6 @@ def transcribe_groq(
             error='Audio file too large (>25MB). Groq limit.'
         )
     
-    files = {
-        "file": (os.path.basename(audio_path), open(audio_path, "rb"), "audio/*")
-    }
-    
     data = {
         "model": model,
         "response_format": "verbose_json",
@@ -116,10 +119,13 @@ def transcribe_groq(
     
     for attempt in range(max_retries):
         try:
-            response = requests.post(url, headers=headers, files=files, data=data, timeout=120)
-            
-            # Close files after each attempt
-            files["file"][1].close()
+            # Open file fresh for each attempt
+            with open(audio_path, "rb") as audio_file:
+                files = {
+                    "file": (os.path.basename(audio_path), audio_file, "audio/*")
+                }
+                
+                response = requests.post(url, headers=headers, files=files, data=data, timeout=120)
             
             if response.status_code == 200:
                 result = response.json()
@@ -156,7 +162,10 @@ def transcribe_groq(
                 last_error = "Invalid API key"
             
             else:
-                error_msg = response.json().get("error", {}).get("message", "Unknown error")
+                try:
+                    error_msg = response.json().get("error", {}).get("message", "Unknown error")
+                except:
+                    error_msg = response.text
                 last_error = f"API error ({response.status_code}): {error_msg}"
         
         except requests.exceptions.ConnectionError as e:
@@ -174,12 +183,6 @@ def transcribe_groq(
         except Exception as e:
             last_error = f"Error: {str(e)}"
             break
-        
-        # Close files before next attempt
-        try:
-            files["file"][1].close()
-        except Exception:
-            pass
     
     return TranscriptionResult(
         text='',

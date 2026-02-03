@@ -1,10 +1,10 @@
 ---
 type: project
-category: Code
+category: Video
 client: None
 status: active
 created: 2026-02-02
 tags: [creativeos]
 ---
 
-# AutoVId
+# AutoVid

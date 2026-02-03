@@ -202,24 +202,63 @@ def create_synced_video(
         True if successful, False otherwise
     """
     try:
+        # Use -itsoffset BEFORE the input it applies to (audio file is index 1)
         cmd = [
             'ffmpeg', '-y',
             '-i', video_path,
+            '-itsoffset', str(offset_seconds),
             '-i', audio_path,
             '-c:v', 'copy',
             '-c:a', 'aac',
             '-map', '0:v:0',
             '-map', '1:a:0',
-            '-itsoffset', str(offset_seconds),
-            '-async', '1',
+            output_path
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        if result.returncode != 0:
+            print(f"FFmpeg stderr: {result.stderr}")
+        return result.returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
+    except Exception as e:
+        print(f"Error: {e}")
+        return False
+
+
+def create_compressed_audio(
+    video_path: str,
+    audio_path: str,
+    offset_seconds: float,
+    output_path: str
+) -> bool:
+    """
+    Create compressed audio for transcription (under 25MB limit).
+    
+    Args:
+        video_path: Path to video file (unused, for consistency)
+        audio_path: Path to audio file
+        offset_seconds: Audio offset (unused, audio is already synced)
+        output_path: Path for compressed output (should be .mp3)
+    
+    Returns:
+        True if successful, False otherwise
+    """
+    try:
+        # Create compressed mono 16kHz MP3 at 32kbps for transcription
+        # This keeps file size small while maintaining speech quality
+        cmd = [
+            'ffmpeg', '-y',
+            '-i', audio_path,
+            '-ac', '1',  # Mono
+            '-ar', '16000',  # 16kHz sample rate  
+            '-b:a', '32k',  # 32 kbps bitrate
             output_path
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         return result.returncode == 0
-    except subprocess.TimeoutExpired:
-        return False
     except Exception:
         return False
+
 
 
 def sync_audio(
@@ -343,8 +382,31 @@ def main():
         print(f"\nCreating synced video with offset {result.offset_seconds:.2f}s...")
         if create_synced_video(video_path, audio_path, result.offset_seconds, output_path):
             print(f"Success! Output saved to: {output_path}")
+            
+            # Also create compressed audio for transcription
+            compressed_audio_path = output_path.replace('.mp4', '_compressed.mp3')
+            print(f"\nCreating compressed audio for transcription...")
+            if create_compressed_audio(video_path, audio_path, result.offset_seconds, compressed_audio_path):
+                print(f"Compressed audio saved to: {compressed_audio_path}")
+            else:
+                print("Warning: Failed to create compressed audio for transcription")
         else:
             print("Failed to create synced video")
+            # Print FFmpeg error for debugging
+            print("\n=== Debug: FFmpeg Command ===")
+            cmd = [
+                'ffmpeg', '-y',
+                '-i', video_path,
+                '-i', audio_path,
+                '-itsoffset', str(result.offset_seconds),
+                '-c:v', 'copy',
+                '-c:a', 'aac',
+                '-map', '0:v:0',
+                '-map', '1:a:0',
+                '-async', '1',
+                output_path
+            ]
+            print(' '.join(cmd))
             sys.exit(1)
     else:
         print(f"\nSync failed: {result.message}")

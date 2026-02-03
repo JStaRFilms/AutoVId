@@ -28,6 +28,22 @@ coverage/
 .npm
 *.log
 
+# --- Video/Audio ---
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+output/
+01_Footage/
+04_Previews/
+docs/📁\ YouTube\ Brain/
+
 # --- IDEs ---
 .vscode/
 .idea/

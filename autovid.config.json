@@ -1,42 +1,67 @@
 {
+    "$schema": "./config.schema.json",
+    "version": "1.0.0",
     "name": "AutoVId",
-    "version": "0.1.0",
-    "description": "Agent-orchestrated video editing workflow for YouTube talking-head videos",
+    "description": "Automated Video Editing System",
     "llm": {
         "provider": "groq",
         "model": "llama-3.3-70b-versatile",
         "temperature": 0.2
     },
+    "transcription": {
+        "provider": "groq",
+        "model": "whisper-large-v3-turbo"
+    },
     "assets": {
-        "music_library": "D:/Music/YouTube_Tracks/",
-        "sfx_library": "D:/SFX/",
-        "broll_library": "D:/B-Roll/",
-        "screen_recordings": "D:/ScreenRecordings/"
-    },
-    "video": {
-        "maxDurationMinutes": 60,
-        "supportedFormats": [
-            ".mp4",
-            ".mov",
-            ".mkv",
-            ".avi"
-        ],
-        "defaultCodec": "h264"
-    },
-    "audio": {
-        "supportedFormats": [
-            ".mp3",
-            ".wav",
-            ".m4a",
-            ".aac"
-        ]
+        "music_library": "E:/Assets/Audio/Music",
+        "sfx_library": "E:/Assets/Audio/SFX",
+        "broll_library": "E:/Assets/B-Roll",
+        "screen_recordings": "E:/Assets/ScreenRecordings"
     },
     "retention": {
         "cutIntervalSeconds": 4,
-        "patternInterruptIntervalSeconds": 50
+        "patternInterruptIntervalSeconds": 50,
+        "punchinDurationMs": 2000
     },
-    "providers": {
-        "primary": "groq",
-        "fallback": "openrouter"
+    "output": {
+        "resolution": "1920x1080",
+        "fps": 30,
+        "codec": "libx265",
+        "crf": 23,
+        "preset": "medium"
+    },
+    "projectStructure": {
+        "00_Notes": [
+            "Idea.md",
+            "Script.md",
+            "Metadata.md",
+            "Tasks.md"
+        ],
+        "01_Footage": {
+            "A-Roll": [],
+            "B-Roll": [],
+            "Screen": [],
+            "Audio": [],
+            "Misc": []
+        },
+        "02_Assets": {
+            "Graphics": [],
+            "Thumbnails": [],
+            "Music": [],
+            "SFX": []
+        },
+        "03_Resolve": {
+            "Timelines": [],
+            "Cache": [],
+            "Subtitles": []
+        },
+        "04_Previews": [],
+        "05_Exports": [],
+        "99_Archive": []
+    },
+    "resolveExport": {
+        "format": "FCPXML 1.8",
+        "includeAudioTracks": true,
+        "includeVideoTrack": true
     }
 }

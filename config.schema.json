@@ -1,0 +1,204 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "AutoVId Configuration Schema",
+    "description": "Configuration schema for the AutoVId automated video editing system",
+    "type": "object",
+    "required": [
+        "version",
+        "name",
+        "description",
+        "llm",
+        "assets",
+        "retention",
+        "output",
+        "projectStructure"
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path to this schema file"
+        },
+        "version": {
+            "type": "string",
+            "description": "Configuration version",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "name": {
+            "type": "string",
+            "description": "Project name"
+        },
+        "description": {
+            "type": "string",
+            "description": "Project description"
+        },
+        "llm": {
+            "type": "object",
+            "required": [
+                "provider",
+                "model"
+            ],
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "enum": [
+                        "groq",
+                        "openrouter"
+                    ],
+                    "description": "LLM provider"
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Model name"
+                },
+                "temperature": {
+                    "type": "number",
+                    "description": "Temperature for generation",
+                    "minimum": 0,
+                    "maximum": 1
+                }
+            }
+        },
+        "transcription": {
+            "type": "object",
+            "required": [
+                "provider",
+                "model"
+            ],
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "enum": [
+                        "groq"
+                    ]
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Whisper model name"
+                }
+            }
+        },
+        "assets": {
+            "type": "object",
+            "required": [
+                "music_library",
+                "sfx_library",
+                "broll_library",
+                "screen_recordings"
+            ],
+            "properties": {
+                "music_library": {
+                    "type": "string",
+                    "description": "Path to music library"
+                },
+                "sfx_library": {
+                    "type": "string",
+                    "description": "Path to sound effects library"
+                },
+                "broll_library": {
+                    "type": "string",
+                    "description": "Path to B-roll footage library"
+                },
+                "screen_recordings": {
+                    "type": "string",
+                    "description": "Path to screen recordings"
+                }
+            }
+        },
+        "retention": {
+            "type": "object",
+            "required": [
+                "cutIntervalSeconds",
+                "patternInterruptIntervalSeconds"
+            ],
+            "properties": {
+                "cutIntervalSeconds": {
+                    "type": "number",
+                    "description": "Maximum seconds between cuts"
+                },
+                "patternInterruptIntervalSeconds": {
+                    "type": "number",
+                    "description": "Seconds before interrupting repetitive patterns"
+                },
+                "punchinDurationMs": {
+                    "type": "number",
+                    "description": "Punch-in cut duration in milliseconds"
+                }
+            }
+        },
+        "output": {
+            "type": "object",
+            "required": [
+                "resolution",
+                "fps",
+                "codec"
+            ],
+            "properties": {
+                "resolution": {
+                    "type": "string",
+                    "description": "Output resolution (WxH)",
+                    "pattern": "^\\d+x\\d+$"
+                },
+                "fps": {
+                    "type": "integer",
+                    "description": "Frames per second"
+                },
+                "codec": {
+                    "type": "string",
+                    "description": "FFmpeg codec"
+                },
+                "crf": {
+                    "type": "integer",
+                    "description": "CRF quality value",
+                    "minimum": 0,
+                    "maximum": 51
+                },
+                "preset": {
+                    "type": "string",
+                    "description": "FFmpeg preset"
+                }
+            }
+        },
+        "projectStructure": {
+            "type": "object",
+            "description": "Project folder structure configuration",
+            "additionalProperties": {
+                "oneOf": [
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "resolveExport": {
+            "type": "object",
+            "required": [
+                "format"
+            ],
+            "properties": {
+                "format": {
+                    "type": "string",
+                    "description": "Export format"
+                },
+                "includeAudioTracks": {
+                    "type": "boolean"
+                },
+                "includeVideoTrack": {
+                    "type": "boolean"
+                }
+            }
+        }
+    },
+    "additionalProperties": false
+}

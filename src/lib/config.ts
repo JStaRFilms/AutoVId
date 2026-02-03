@@ -9,15 +9,17 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 export interface AutoVIdConfig {
-    name: string;
+    $schema?: string;
     version: string;
+    name: string;
     description: string;
     llm: LLMConfig;
+    transcription: TranscriptionConfig;
     assets: AssetsConfig;
-    video: VideoConfig;
-    audio: AudioConfig;
     retention: RetentionConfig;
-    providers: ProvidersConfig;
+    output: OutputConfig;
+    projectStructure: ProjectStructureConfig;
+    resolveExport: ResolveExportConfig;
 }
 
 export interface LLMConfig {
@@ -33,6 +35,33 @@ export interface AssetsConfig {
     screen_recordings: string;
 }
 
+export interface TranscriptionConfig {
+    provider: 'groq';
+    model: string;
+}
+
+export interface OutputConfig {
+    resolution: string;
+    fps: number;
+    codec: string;
+    crf: number;
+    preset: string;
+}
+
+export interface ProjectStructureConfig {
+    [key: string]: string | string[] | ProjectFolderConfig;
+}
+
+export interface ProjectFolderConfig {
+    [key: string]: string[];
+}
+
+export interface ResolveExportConfig {
+    format: string;
+    includeAudioTracks: boolean;
+    includeVideoTrack: boolean;
+}
+
 export interface VideoConfig {
     maxDurationMinutes: number;
     supportedFormats: string[];
@@ -41,6 +70,11 @@ export interface VideoConfig {
 
 export interface AudioConfig {
     supportedFormats: string[];
+}
+
+export interface ProvidersConfig {
+    primary: string;
+    fallback: string;
 }
 
 export interface RetentionConfig {
@@ -145,7 +179,7 @@ function validateConfig(config: AutoVIdConfig): void {
     if (!config.assets) {
         throw new Error('Invalid configuration: missing assets section');
     }
-    if (!config.video || !config.audio || !config.retention || !config.providers) {
+    if (!config.transcription || !config.retention || !config.output) {
         throw new Error('Invalid configuration: missing required sections');
     }
 
@@ -163,6 +197,14 @@ function validateConfig(config: AutoVIdConfig): void {
     }
     if (!config.llm.model) {
         throw new Error('Config must include llm.model');
+    }
+
+    // Validate output settings
+    if (!config.output.resolution) {
+        throw new Error('Config must include output.resolution');
+    }
+    if (!config.output.fps) {
+        throw new Error('Config must include output.fps');
     }
 }
 
@@ -182,6 +224,38 @@ export function getAssetPaths(): AssetsConfig {
 export function getLLMConfig(): LLMConfig {
     const config = loadConfig();
     return config.llm;
+}
+
+/**
+ * Get Transcription configuration
+ */
+export function getTranscriptionConfig(): TranscriptionConfig {
+    const config = loadConfig();
+    return config.transcription;
+}
+
+/**
+ * Get Output configuration
+ */
+export function getOutputConfig(): OutputConfig {
+    const config = loadConfig();
+    return config.output;
+}
+
+/**
+ * Get Resolve export configuration
+ */
+export function getResolveExportConfig(): ResolveExportConfig {
+    const config = loadConfig();
+    return config.resolveExport;
+}
+
+/**
+ * Get project structure configuration
+ */
+export function getProjectStructure(): ProjectStructureConfig {
+    const config = loadConfig();
+    return config.projectStructure;
 }
 
 /**
