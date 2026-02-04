@@ -1,0 +1,395 @@
+{
+  "title": "Why Your AI Designs Look Like Garbage (And How to Fix It)",
+  "duration_estimate": "16-17 minutes",
+  "avatar_persona": "Dev/creator frustrated with ugly AI designs",
+  "stakes": "Keep wasting time on garbage UIs",
+  "structure_markers": [
+    "HOOK",
+    "BREAKING BELIEFS",
+    "POINT 1",
+    "POINT 2",
+    "POINT 3",
+    "POINT 4",
+    "POINT 5",
+    "POINT 6",
+    "OUTRO"
+  ],
+  "segments": [
+    {
+      "section": "HOOK",
+      "subsection": "First Frame",
+      "start_time": "0:00",
+      "end_time": "0:05",
+      "content": "You think AI is bad at design... but the real problem is YOU haven't taught it how.",
+      "visual_notes": "[VISUAL: Match thumbnail - before/after split screen]"
+    },
+    {
+      "section": "HOOK",
+      "subsection": "Context & Stakes",
+      "start_time": "0:05",
+      "end_time": "0:15",
+      "content": "Every time you prompt an AI to build something, it spits out the same generic gray boxes with random fonts. You fix it manually... again. Meanwhile, my AI generates production-ready designs on the first try.",
+      "visual_notes": "[VISUAL: Quick flash of ugly AI output vs beautiful output]"
+    },
+    {
+      "section": "HOOK",
+      "subsection": "Input Bias Flex",
+      "start_time": "0:15",
+      "end_time": "0:30",
+      "content": "I spent 6 months testing this across 20+ real projects - school websites, clinics, churches, personal side projects. I analyzed dozens of design systems so you don't have to.",
+      "visual_notes": "[VISUAL: Montage of project screenshots]"
+    },
+    {
+      "section": "HOOK",
+      "subsection": "Payoff Promise",
+      "start_time": "0:30",
+      "end_time": "0:45",
+      "content": "By the end of this video, you'll have a free design skill installed that makes ANY AI - even cheap models - design like a senior designer. I'll show you the before and after - and trust me, the difference is insane.",
+      "visual_notes": "[VISUAL: Teaser of the transformation]"
+    },
+    {
+      "section": "BREAKING BELIEFS",
+      "subsection": "The Old Way",
+      "start_time": "0:45",
+      "end_time": "1:00",
+      "content": "Most people think the solution is to give AI more detailed prompts. 'Use Inter font, use this exact hex code, add 16px padding...' But that's exhausting.",
+      "visual_notes": "[VISUAL: Screen recording of long, detailed prompt]"
+    },
+    {
+      "section": "BREAKING BELIEFS",
+      "subsection": "The Breakdown",
+      "start_time": "1:00",
+      "end_time": "1:15",
+      "content": "The problem is AI doesn't UNDERSTAND why those choices work. It's just following orders without any design knowledge.",
+      "visual_notes": ""
+    },
+    {
+      "section": "BREAKING BELIEFS",
+      "subsection": "The New Mechanism",
+      "start_time": "1:15",
+      "end_time": "1:30",
+      "content": "What if instead of telling AI WHAT to do... you taught it HOW to think about design? That's what a skill does.",
+      "visual_notes": "[VISUAL: Diagram - 'Instructions' vs 'Knowledge']"
+    },
+    {
+      "section": "POINT 1",
+      "subsection": "Open Loop",
+      "start_time": "1:30",
+      "end_time": "1:45",
+      "content": "Before we fix anything, let me show you how bad it really is. I'm going to ask a vanilla AI to build a landing page... and I want you to cringe with me.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 1",
+      "subsection": "Content",
+      "start_time": "1:45",
+      "end_time": "2:30",
+      "content": "This is what 99% of AI users get. Generic. Boring. Unusable. I used to spend HOURS fixing colors and fonts after every generation. It was painful.",
+      "visual_notes": "[VISUAL: Show the ugly output]"
+    },
+    {
+      "section": "POINT 1",
+      "subsection": "Payoff",
+      "start_time": "2:30",
+      "end_time": "2:45",
+      "content": "This is the garbage. Now let's turn it into gold.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 1",
+      "subsection": "Bridge",
+      "start_time": "2:45",
+      "end_time": "3:00",
+      "content": "The fix isn't more detailed prompts... it's giving AI a design brain. Here's how.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Open Loop",
+      "start_time": "3:00",
+      "end_time": "3:15",
+      "content": "So how do we actually teach AI to design? Two words: Skills and Workflows.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Content",
+      "start_time": "3:15",
+      "end_time": "3:45",
+      "content": "Skills are files that teach AI new abilities. Workflows tell it WHEN to use them.",
+      "visual_notes": "[VISUAL: Folder structure diagram]"
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Content",
+      "start_time": "3:45",
+      "end_time": "4:15",
+      "content": "I found this UI/UX Pro Max skill online - 50+ styles, 97 color palettes, 57 font pairings... it's insane.",
+      "visual_notes": "[VISUAL: Show the skill file briefly]"
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Content",
+      "start_time": "4:15",
+      "end_time": "4:30",
+      "content": "I combined it with my own workflow called init_vibecode_design. Together, they create a design system engine.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Payoff",
+      "start_time": "4:30",
+      "end_time": "4:45",
+      "content": "You get a design system engine that runs automatically.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 2",
+      "subsection": "Bridge",
+      "start_time": "4:45",
+      "end_time": "5:00",
+      "content": "Let me show you how to set this up in 60 seconds...",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Open Loop",
+      "start_time": "5:00",
+      "end_time": "5:15",
+      "content": "Here's where most people get scared - but don't. This is literally copy-paste.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Content",
+      "start_time": "5:15",
+      "end_time": "5:45",
+      "content": "Drop these files in your skills folder. Done.",
+      "visual_notes": "[VISUAL: Screen recording - copying files]"
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Content",
+      "start_time": "5:45",
+      "end_time": "6:15",
+      "content": "I actually forked the original repo to add global directory installation - the creators made it work only in your current directory with npm install. My version works globally.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Content",
+      "start_time": "6:15",
+      "end_time": "6:30",
+      "content": "Step one: go to your global skills folder. Step two: copy my forked UI/UX skill. Step three: copy my workflow. That's it. The AI reads them automatically.",
+      "visual_notes": "[VISUAL: Show the final folder structure]"
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Payoff",
+      "start_time": "6:30",
+      "end_time": "6:45",
+      "content": "You now have a design brain installed.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 3",
+      "subsection": "Bridge",
+      "start_time": "6:45",
+      "end_time": "7:00",
+      "content": "But using it is the fun part. Let me run the workflow and show you what happens...",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Open Loop",
+      "start_time": "7:00",
+      "end_time": "7:15",
+      "content": "Watch what happens when I tell the AI to design something NOW...",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Content",
+      "start_time": "7:15",
+      "end_time": "7:45",
+      "content": "I run the workflow. It starts by interviewing me about the project - what's the vibe? What industry? Dark mode or light?",
+      "visual_notes": "[VISUAL: Show the interview process]"
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Content",
+      "start_time": "7:45",
+      "end_time": "8:15",
+      "content": "Based on my answers, it searches the skill database. 97 researched color palettes matched to product types. It picks the right one automatically.",
+      "visual_notes": "[VISUAL: Show the design system being generated]"
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Content",
+      "start_time": "8:15",
+      "end_time": "8:45",
+      "content": "Then it generates a complete design system. Colors. Typography. Spacing. Components. All production-ready.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Content",
+      "start_time": "8:45",
+      "end_time": "9:15",
+      "content": "And finally, it creates page mockups. Look at that. Proper colors. Proper typography. Proper spacing.",
+      "visual_notes": "[VISUAL: Show the final mockups]"
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Payoff",
+      "start_time": "9:15",
+      "end_time": "9:30",
+      "content": "That's the same AI that made garbage before. Same model. Different result.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 4",
+      "subsection": "Bridge",
+      "start_time": "9:30",
+      "end_time": "9:45",
+      "content": "But you might be thinking... does this actually work, or did I just get lucky? Let's put it to the test.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Open Loop",
+      "start_time": "9:45",
+      "end_time": "10:00",
+      "content": "Same prompt. Three different setups. Which one wins?",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "content": "I'm going to build a landing page for a premium crypto wallet app called VaultX. Dark mode, modern aesthetic.",
+      "visual_notes": "[VISUAL: Show the prompt]"
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "10:30",
+      "end_time": "11:00",
+      "content": "Test one: Vanilla AI. No skills, no workflow.",
+      "visual_notes": "[VISUAL: Show ugly output]"
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "content": "Garbage. Generic gray, wrong fonts, no cohesion.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "11:30",
+      "end_time": "12:00",
+      "content": "Test two: My workflow only. The process, but without the skill database.",
+      "visual_notes": "[VISUAL: Show medium output]"
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "content": "Better. It asked the right questions. But the colors are still... meh.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "12:30",
+      "end_time": "13:00",
+      "content": "Test three: Workflow plus the UI/UX skill. The full stack.",
+      "visual_notes": "[VISUAL: Show beautiful output]"
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Content",
+      "start_time": "13:00",
+      "end_time": "13:30",
+      "content": "Look at that. Professional. Proper contrast, proper spacing, proper everything.",
+      "visual_notes": "[VISUAL: Split screen - all 3 side by side]"
+    },
+    {
+      "section": "POINT 5",
+      "subsection": "Payoff",
+      "start_time": "13:30",
+      "end_time": "13:45",
+      "content": "The skill doesn't just make it prettier - it makes it CORRECT. Actual design principles applied automatically.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 6",
+      "subsection": "Open Loop",
+      "start_time": "13:45",
+      "end_time": "14:00",
+      "content": "What if you can't afford Claude or GPT-4? Watch this.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 6",
+      "subsection": "Content",
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "content": "I ran the exact same test with [cheaper model name]. A model that's supposed to be worse at everything.",
+      "visual_notes": "[VISUAL: Screen recording with cheap model]"
+    },
+    {
+      "section": "POINT 6",
+      "subsection": "Content",
+      "start_time": "14:30",
+      "end_time": "15:00",
+      "content": "Look at that output. Still professional. Still proper colors and typography.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 6",
+      "subsection": "Payoff",
+      "start_time": "15:00",
+      "end_time": "15:15",
+      "content": "Even [model name] produced this with no stress. The skill is doing the heavy lifting - compensating for the model's limitations.",
+      "visual_notes": ""
+    },
+    {
+      "section": "POINT 6",
+      "subsection": "Payoff",
+      "start_time": "15:15",
+      "end_time": "15:30",
+      "content": "This means you don't need expensive subscriptions. You need the right skills.",
+      "visual_notes": ""
+    },
+    {
+      "section": "OUTRO",
+      "subsection": "Link the Problem",
+      "start_time": "15:30",
+      "end_time": "15:45",
+      "content": "Now you have the design skill. Your AI can create beautiful mockups. But what about actually building the app? The code?",
+      "visual_notes": ""
+    },
+    {
+      "section": "OUTRO",
+      "subsection": "The Solution",
+      "start_time": "15:45",
+      "end_time": "16:00",
+      "content": "That's where my coding workflow comes in. Same AI, same skills approach - but for turning these mockups into working applications.",
+      "visual_notes": ""
+    },
+    {
+      "section": "OUTRO",
+      "subsection": "The CTA",
+      "start_time": "16:00",
+      "end_time": "16:15",
+      "content": "If you want to see how I turn these designs into real, deployable apps without writing code manually, watch this next.",
+      "visual_notes": "[VISUAL: Point to endscreen card]"
+    }
+  ]
+}

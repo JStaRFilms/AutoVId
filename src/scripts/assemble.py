@@ -5,6 +5,14 @@ FFmpeg Assembly Pipeline
 Concatenates video segments, adds background music and SFX, and exports final video.
 """
 
+import io
+import sys
+
+# Force UTF-8 encoding for Windows
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
 import subprocess
 import json
 import os
@@ -566,10 +574,10 @@ def main():
     print(json.dumps(output, indent=2))
     
     if result.success:
-        print(f"\n✓ Assembly complete: {output_path}")
+        print(f"\n[OK] Assembly complete: {output_path}")
         print(f"  Duration: {result.duration_seconds:.2f}s")
     else:
-        print(f"\n✗ Assembly failed: {result.error}")
+        print(f"\n[FAIL] Assembly failed: {result.error}")
         sys.exit(1)
 
 

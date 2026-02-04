@@ -212,7 +212,8 @@ def select_best_takes(
     Select the best take for each segment from multiple options.
     
     Args:
-        segments: List of segment dictionaries with multiple take options
+        segments: List of segment dictionaries with multiple take options,
+                 OR list of word strings from transcript
         script_text: Expected script text
         tolerance: Minimum similarity threshold
         
@@ -221,7 +222,33 @@ def select_best_takes(
     """
     selections = []
     
+    # Handle empty or None segments
+    if not segments:
+        return [TakeSelection(
+            segment_id="default",
+            video_segment="full_transcript",
+            confidence=1.0,
+            reasons=["No segment data - using full transcript"]
+        )]
+    
+    # Handle case where segments is a list of words (transcript format)
+    if isinstance(segments, list) and len(segments) > 0:
+        # Check if segments is a list of strings (words from transcript)
+        if isinstance(segments[0], str):
+            # This is a transcript with word list, not segment data
+            # Return empty selections with a placeholder
+            return [TakeSelection(
+                segment_id="full_transcript",
+                video_segment="full_transcript",
+                confidence=1.0,
+                reasons=["Using full transcript - no segment boundaries defined"]
+            )]
+    
     for segment in segments:
+        # Handle both dict and other types
+        if not isinstance(segment, dict):
+            continue
+            
         segment_id = segment.get('id', '')
         takes = segment.get('takes', [])
         
@@ -232,6 +259,8 @@ def select_best_takes(
         best_score = -1.0
         
         for take in takes:
+            if not isinstance(take, dict):
+                continue
             analysis = analyze_segment_transcript(
                 take.get('transcript', ''),
                 script_text,

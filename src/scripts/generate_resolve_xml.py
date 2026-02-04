@@ -5,6 +5,14 @@ DaVinci Resolve XML Export
 Generates FCPXML 1.8 compatible with DaVinci Resolve.
 """
 
+import io
+import sys
+
+# Force UTF-8 encoding for Windows
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
 import json
 import os
 import sys
@@ -566,11 +574,11 @@ def main():
     print(json.dumps(output, indent=2))
     
     if result.success:
-        print(f"\n✓ XML exported: {args.output}")
+        print(f"\n[OK] XML exported: {args.output}")
         print(f"  Clips: {result.clip_count}")
         print(f"  Duration: {result.duration_seconds:.2f}s")
     else:
-        print(f"\n✗ Export failed: {result.error}")
+        print(f"\n[FAIL] Export failed: {result.error}")
         sys.exit(1)
 
 
