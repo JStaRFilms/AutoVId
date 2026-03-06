@@ -147,13 +147,26 @@ class ResolveXMLGenerator:
         duration_elem = SubElement(sequence, "duration")
         duration_elem.text = str(total_frames)
         
-        # Timebase (frame rate)
-        timebase_elem = SubElement(sequence, "timebase")
+        # Rate element with nested timebase
+        rate_elem = SubElement(sequence, "rate")
+        timebase_elem = SubElement(rate_elem, "timebase")
         timebase_elem.text = str(int(self.project.frame_rate))
+        ntsc_elem = SubElement(rate_elem, "ntsc")
+        ntsc_elem.text = "FALSE"
         
         # Audio timebase
         audio_timebase_elem = SubElement(sequence, "audioTimebase")
         audio_timebase_elem.text = str(int(self.project.frame_rate))
+        
+        # Timecode block
+        timecode_elem = SubElement(sequence, "timecode")
+        tc_string_elem = SubElement(timecode_elem, "string")
+        tc_string_elem.text = self._frames_to_tc(self.project.tc_start)
+        tc_frame_elem = SubElement(timecode_elem, "frame")
+        tc_frame_elem.text = str(self.project.tc_start)
+        tc_rate_elem = SubElement(timecode_elem, "rate")
+        tc_timebase_elem = SubElement(tc_rate_elem, "timebase")
+        tc_timebase_elem.text = str(int(self.project.frame_rate))
         
         # Start timecode
         tc_start_elem = SubElement(sequence, "start")
@@ -205,11 +218,24 @@ class ResolveXMLGenerator:
             pathurl_elem = SubElement(file_elem, "pathurl")
             pathurl_elem.text = self._path_to_url(media_path)
             
-            # Duration (in frames)
-            # Note: We'd need to probe the file for actual duration
-            # For now, use a placeholder
-            duration_elem = SubElement(file_elem, "duration")
-            duration_elem.text = "0"
+            # Rate element for file
+            file_rate_elem = SubElement(file_elem, "rate")
+            file_timebase_elem = SubElement(file_rate_elem, "timebase")
+            file_timebase_elem.text = str(int(self.project.frame_rate))
+            
+            # Media element with video/audio info
+            media_elem = SubElement(file_elem, "media")
+            
+            if media_info["type"] == "video":
+                video_elem = SubElement(media_elem, "video")
+                video_duration_elem = SubElement(video_elem, "duration")
+                video_duration_elem.text = "0"
+            
+            audio_elem = SubElement(media_elem, "audio")
+            audio_channel_elem = SubElement(audio_elem, "channelcount")
+            audio_channel_elem.text = "2"
+            audio_duration_elem = SubElement(audio_elem, "duration")
+            audio_duration_elem.text = "0"
             
             file_refs[media_path] = f"file-{file_id}"
         
@@ -220,6 +246,48 @@ class ResolveXMLGenerator:
         if path.startswith("/"):
             return f"file://{path}"
         return f"file:///{os.path.abspath(path)}"
+    
+    def _create_file_element(self, media_path: str, clip: TimelineClip = None) -> Element:
+        """Create an inline file element with full definition."""
+        file_elem = Element("file")
+        file_id = self._generate_uid()
+        file_elem.set("id", f"file-{file_id}")
+        file_elem.set("uid", file_id)
+        
+        # File name
+        name_elem = SubElement(file_elem, "name")
+        name = clip.source_name or os.path.basename(media_path) if clip else os.path.basename(media_path)
+        name_elem.text = name
+        
+        # File path
+        pathurl_elem = SubElement(file_elem, "pathurl")
+        pathurl_elem.text = self._path_to_url(media_path)
+        
+        # Rate element for file
+        file_rate_elem = SubElement(file_elem, "rate")
+        file_timebase_elem = SubElement(file_rate_elem, "timebase")
+        file_timebase_elem.text = str(int(self.project.frame_rate))
+        
+        # Media element with video/audio info
+        media_elem = SubElement(file_elem, "media")
+        
+        # Determine if video or audio
+        is_video = clip.track == "Video" if clip else True
+        
+        if is_video:
+            video_elem = SubElement(media_elem, "video")
+            video_duration_frames = self._seconds_to_frames(clip.duration) if clip else 0
+            video_duration_elem = SubElement(video_elem, "duration")
+            video_duration_elem.text = str(video_duration_frames)
+        
+        audio_elem = SubElement(media_elem, "audio")
+        audio_channel_elem = SubElement(audio_elem, "channelcount")
+        audio_channel_elem.text = "2"
+        audio_duration_frames = self._seconds_to_frames(clip.duration) if clip else 0
+        audio_duration_elem = SubElement(audio_elem, "duration")
+        audio_duration_elem.text = str(audio_duration_frames)
+        
+        return file_elem
     
     def _generate_track(
         self,
@@ -265,10 +333,9 @@ class ResolveXMLGenerator:
         name_elem = SubElement(clipitem, "name")
         name_elem.text = clip.name
         
-        # File reference
-        file_elem = SubElement(clipitem, "file")
-        file_id = file_refs.get(clip.media_path, "unknown")
-        file_elem.set("ref", file_id)
+        # Inline file definition (not reference)
+        file_elem = self._create_file_element(clip.media_path, clip)
+        clipitem.append(file_elem)
         
         # Timing
         start_frames = self._seconds_to_frames(clip.start_time)
@@ -317,7 +384,7 @@ class ResolveXMLGenerator:
             file_refs = media_pool_data["file_refs"]
             
             # Create root element
-            root = Element("xmeml", version="4")
+            root = Element("xmeml", version="5")
             root.set("xmlns:fcpx", "http://www.apple.com/final-cut-pro/properties/1.0")
             root.set("xmlns:dc", "http://purl.org/dc/elements/1.1/")
             root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")

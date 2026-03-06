@@ -5,21 +5,15 @@ FFmpeg Assembly Pipeline
 Concatenates video segments, adds background music and SFX, and exports final video.
 """
 
-import io
+import argparse
 import sys
-
-# Force UTF-8 encoding for Windows
-if sys.platform == 'win32':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
-
 import subprocess
 import json
 import os
-import sys
-from dataclasses import dataclass, field
-from typing import List, Optional, Dict, Any
+from dataclasses import dataclass
+from typing import List, Optional
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 @dataclass
@@ -410,6 +404,212 @@ class FFmpegAssembler:
             if concat_file and os.path.exists(concat_file):
                 os.unlink(concat_file)
     
+    def assemble_from_source_video(
+        self,
+        segments: List[VideoSegment],
+        source_video: str,
+        output_path: str,
+        music: Optional[AudioTrack] = None,
+        sfx_list: List[AudioTrack] = None,
+        settings: OutputSettings = None
+    ) -> AssemblyResult:
+        """
+        Assemble final video from segments using a single source video.
+        
+        Extracts each segment as a temporary file using fast seeking (-ss before -i),
+        then concatenates them using the concat demuxer.
+        
+        Args:
+            segments: List of video segments in order
+            source_video: Path to the source video file
+            output_path: Path for the output video
+            music: Optional background music track
+            sfx_list: List of SFX to add
+            settings: Output settings
+            
+        Returns:
+            AssemblyResult with success status and details
+        """
+        if not segments:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="No video segments provided",
+                error="Empty segments list"
+            )
+        
+        if settings is None:
+            settings = OutputSettings()
+        
+        # Check FFmpeg availability
+        if not self._check_ffmpeg():
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="FFmpeg not found or not working",
+                error="FFmpeg not available"
+            )
+        
+        # Verify source video exists
+        if not os.path.exists(source_video):
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message=f"Source video not found: {source_video}",
+                error=f"Missing file: {source_video}"
+            )
+        
+        # Verify music/SFX files exist
+        if music and not os.path.exists(music.path):
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message=f"Music file not found: {music.path}",
+                error=f"Missing file: {music.path}"
+            )
+        
+        for sfx in (sfx_list or []):
+            if not os.path.exists(sfx.path):
+                return AssemblyResult(
+                    success=False,
+                    output_path="",
+                    message=f"SFX file not found: {sfx.path}",
+                    error=f"Missing file: {sfx.path}"
+                )
+        
+        # Calculate total duration
+        total_duration = sum(seg.duration for seg in segments)
+        
+        # Create temporary directory for segment files
+        import tempfile
+        temp_dir = tempfile.mkdtemp(prefix='av_assemble_')
+        temp_segments = []
+        concat_file = None
+        
+        try:
+            # Extract each segment as a temporary file using fast seeking
+            for i, seg in enumerate(segments):
+                temp_segment = os.path.join(temp_dir, f'segment_{i}.mp4')
+                temp_segments.append(temp_segment)
+                
+                # Build FFmpeg command to extract segment
+                cmd = [
+                    self.ffmpeg, '-y',
+                    '-ss', str(seg.start_time),
+                    '-i', source_video,
+                    '-t', str(seg.duration),
+                    '-c:v', 'copy',  # Copy stream without re-encoding
+                    '-c:a', 'copy',  # Copy audio stream
+                    '-avoid_negative_ts', 'make_zero',
+                    temp_segment
+                ]
+                
+                result = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+                
+                if result.returncode != 0:
+                    return AssemblyResult(
+                        success=False,
+                        output_path="",
+                        message=f"Failed to extract segment {i}",
+                        error=result.stderr[-1000:] if result.stderr else "Unknown error"
+                    )
+            
+            # Build concat file
+            concat_file = os.path.join(temp_dir, 'concat.txt')
+            with open(concat_file, 'w', encoding='utf-8') as f:
+                for temp_seg in temp_segments:
+                    f.write(f"file '{temp_seg}'\n")
+            
+            # Build FFmpeg command for final concatenation
+            cmd = [
+                self.ffmpeg, '-y',
+                '-f', 'concat',
+                '-safe', '0',
+                '-i', concat_file
+            ]
+            
+            # Add music input if provided
+            if music:
+                cmd.extend(['-i', music.path])
+            
+            # Add SFX inputs
+            sfx_list = sfx_list or []
+            for sfx in sfx_list:
+                cmd.extend(['-i', sfx.path])
+            
+            # Build filter complex for audio mixing
+            filter_complex = self._build_audio_filter(music, sfx_list, total_duration)
+            
+            # Output settings
+            output_cmd = [
+                '-vf', f"scale={settings.resolution.split('x')[0]}:{settings.resolution.split('x')[1]},fps={settings.fps}",
+                '-c:v', settings.codec,
+                '-crf', str(settings.crf),
+                '-preset', settings.preset,
+                '-c:a', settings.audio_codec,
+                '-b:a', settings.audio_bitrate,
+                '-pix_fmt', settings.pixel_format,
+            ]
+            
+            # Map outputs
+            if filter_complex:
+                cmd.extend(['-filter_complex', filter_complex])
+                cmd.extend(['-map', '0:v'])
+                if 'mixed' in filter_complex:
+                    cmd.extend(['-map', '[mixed]'])
+                elif music:
+                    cmd.extend(['-map', '1:a'])
+                else:
+                    cmd.extend(['-map', '0:a'])
+            else:
+                cmd.extend(['-map', '0:v', '-map', '0:a'])
+            
+            cmd.extend(output_cmd)
+            cmd.append(output_path)
+            
+            # Execute FFmpeg
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
+            
+            if result.returncode == 0:
+                return AssemblyResult(
+                    success=True,
+                    output_path=output_path,
+                    message=f"Video assembled successfully: {output_path}",
+                    duration_seconds=total_duration
+                )
+            else:
+                error_msg = result.stderr[-2000:] if result.stderr else "Unknown error"
+                return AssemblyResult(
+                    success=False,
+                    output_path="",
+                    message="FFmpeg assembly failed",
+                    error=error_msg
+                )
+        
+        except subprocess.TimeoutExpired:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="Assembly timed out",
+                error="FFmpeg took too long to complete"
+            )
+        except Exception as e:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="Assembly failed with exception",
+                error=str(e)
+            )
+        finally:
+            # Cleanup temp files
+            for temp_seg in temp_segments:
+                if os.path.exists(temp_seg):
+                    os.unlink(temp_seg)
+            if concat_file and os.path.exists(concat_file):
+                os.unlink(concat_file)
+            if os.path.exists(temp_dir):
+                os.rmdir(temp_dir)
+    
     def assemble_from_edit_plan(
         self,
         edit_plan_path: str,
@@ -487,24 +687,118 @@ class FFmpegAssembler:
                 message="Failed to parse edit plan",
                 error=str(e)
             )
-
-
-# Import tempfile at module level
-from tempfile import NamedTemporaryFile
+    
+    def assemble_from_source_video_with_edit_plan(
+        self,
+        edit_plan_path: str,
+        source_video: str,
+        output_path: str,
+        settings: OutputSettings = None
+    ) -> AssemblyResult:
+        """
+        Assemble video from an edit plan JSON file using a single source video.
+        
+        Args:
+            edit_plan_path: Path to edit plan JSON
+            source_video: Path to the source video file
+            output_path: Path for the output video
+            settings: Output settings
+            
+        Returns:
+            AssemblyResult with success status and details
+        """
+        try:
+            with open(edit_plan_path, 'r', encoding='utf-8') as f:
+                plan = json.load(f)
+            
+            # Parse segments
+            segments = []
+            for seg_data in plan.get("segments", []):
+                segments.append(VideoSegment(
+                    path=seg_data.get("path", source_video),
+                    start_time=seg_data.get("start_time", 0.0),
+                    duration=seg_data["duration"],
+                    type=seg_data.get("type", "a-roll")
+                ))
+            
+            # Parse music
+            music_data = plan.get("music")
+            music = None
+            if music_data:
+                music = AudioTrack(
+                    path=music_data["path"],
+                    start_time=music_data.get("start_time", 0.0),
+                    duration=music_data.get("duration"),
+                    volume=music_data.get("volume", 1.0),
+                    fade_in=music_data.get("fade_in", 0.0),
+                    fade_out=music_data.get("fade_out", 0.0)
+                )
+            
+            # Parse SFX
+            sfx_list = []
+            for sfx_data in plan.get("sfx", []):
+                sfx_list.append(AudioTrack(
+                    path=sfx_data["path"],
+                    start_time=sfx_data.get("start_time", 0.0),
+                    duration=sfx_data.get("duration"),
+                    volume=sfx_data.get("volume", 1.0)
+                ))
+            
+            return self.assemble_from_source_video(segments, source_video, output_path, music, sfx_list, settings)
+        
+        except json.JSONDecodeError as e:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="Invalid edit plan format",
+                error=f"JSON error: {str(e)}"
+            )
+        except KeyError as e:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="Missing required field in edit plan",
+                error=f"Key error: {str(e)}"
+            )
+        except Exception as e:
+            return AssemblyResult(
+                success=False,
+                output_path="",
+                message="Failed to parse edit plan",
+                error=str(e)
+            )
 
 
 def main():
     """Main entry point for CLI usage."""
-    if len(sys.argv) < 3:
-        print("Usage: python assemble.py <segments_json> <output_path> [settings_json]")
-        print("  segments_json: Path to segments JSON or edit plan JSON")
-        print("  output_path: Path for the output video")
-        print("  settings_json: Optional path to settings JSON")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(
+        description="FFmpeg Assembly Pipeline - Concatenates video segments"
+    )
+    parser.add_argument(
+        "segments_json",
+        help="Path to segments JSON or edit plan JSON"
+    )
+    parser.add_argument(
+        "output_path",
+        help="Path for the output video"
+    )
+    parser.add_argument(
+        "-s", "--source-video",
+        default=None,
+        help="Path to the source video file (used when all segments come from the same source)"
+    )
+    parser.add_argument(
+        "-st", "--settings",
+        default=None,
+        help="Optional path to settings JSON"
+    )
     
-    segments_path = sys.argv[1]
-    output_path = sys.argv[2]
-    settings_path = sys.argv[3] if len(sys.argv) > 3 else None
+    args = parser.parse_args()
+    
+    segments_path = args.segments_json
+    output_path = args.output_path
+    source_video = args.source_video
+    settings_path = args.settings
     
     # Load settings if provided
     settings = None
@@ -526,8 +820,47 @@ def main():
     with open(segments_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
-    if "segments" in data:
-        # Edit plan format
+    if source_video:
+        # Use source video mode - parse edit plan and use source video for all segments
+        if "segments" in data:
+            result = assembler.assemble_from_source_video_with_edit_plan(
+                segments_path, source_video, output_path, settings
+            )
+        else:
+            # Simple segments format with source video
+            segments = []
+            for seg_data in data:
+                segments.append(VideoSegment(
+                    path=source_video,
+                    start_time=seg_data.get("start_time", 0.0),
+                    duration=seg_data["duration"],
+                    type=seg_data.get("type", "a-roll")
+                ))
+            
+            music_data = data.get("music")
+            music = None
+            if music_data:
+                music = AudioTrack(
+                    path=music_data["path"],
+                    start_time=music_data.get("start_time", 0.0),
+                    duration=music_data.get("duration"),
+                    volume=music_data.get("volume", 1.0)
+                )
+            
+            sfx_list = []
+            for sfx_data in data.get("sfx", []):
+                sfx_list.append(AudioTrack(
+                    path=sfx_data["path"],
+                    start_time=sfx_data.get("start_time", 0.0),
+                    duration=sfx_data.get("duration"),
+                    volume=sfx_data.get("volume", 1.0)
+                ))
+            
+            result = assembler.assemble_from_source_video(
+                segments, source_video, output_path, music, sfx_list, settings
+            )
+    elif "segments" in data:
+        # Edit plan format - use existing path-based assembly
         result = assembler.assemble_from_edit_plan(segments_path, output_path, settings)
     else:
         # Simple segments format
