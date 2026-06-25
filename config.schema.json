@@ -42,7 +42,8 @@
                     "type": "string",
                     "enum": [
                         "groq",
-                        "openrouter"
+                        "openrouter",
+                        "stub"
                     ],
                     "description": "LLM provider"
                 },
@@ -55,6 +56,18 @@
                     "description": "Temperature for generation",
                     "minimum": 0,
                     "maximum": 1
+                },
+                "timeout_seconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Planner timeout in seconds"
+                },
+                "stub_file": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Optional stub plan file for fixture runs"
                 }
             }
         },
@@ -68,12 +81,50 @@
                 "provider": {
                     "type": "string",
                     "enum": [
-                        "groq"
+                        "groq",
+                        "stub"
                     ]
                 },
                 "model": {
                     "type": "string",
                     "description": "Whisper model name"
+                },
+                "language": {
+                    "type": "string",
+                    "description": "Language hint"
+                },
+                "prefer_cache": {
+                    "type": "boolean",
+                    "description": "Reuse cached transcript artifacts when available"
+                },
+                "stub_dir": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Optional stub transcript directory for fixture runs"
+                }
+            }
+        },
+        "screen": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "suggest",
+                        "apply",
+                        "off"
+                    ]
+                },
+                "default_duration_seconds": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "min_match_score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
                 }
             }
         },
@@ -138,6 +189,10 @@
                     "description": "Output resolution (WxH)",
                     "pattern": "^\\d+x\\d+$"
                 },
+                "artifacts_dir": {
+                    "type": "string",
+                    "description": "Directory for stable AutoVid artifacts"
+                },
                 "fps": {
                     "type": "integer",
                     "description": "Frames per second"
@@ -155,6 +210,14 @@
                 "preset": {
                     "type": "string",
                     "description": "FFmpeg preset"
+                },
+                "audio_codec": {
+                    "type": "string",
+                    "description": "Audio codec"
+                },
+                "audio_bitrate": {
+                    "type": "string",
+                    "description": "Audio bitrate"
                 }
             }
         },

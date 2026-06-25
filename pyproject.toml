@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autovid"
+version = "1.0.0"
+description = "CLI-first AutoVid rebuild runtime"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.1.0",
+    "python-dotenv>=1.0.1",
+    "rapidfuzz>=3.11.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+autovid = "autovid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autovid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

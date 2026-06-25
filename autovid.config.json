@@ -6,11 +6,19 @@
     "llm": {
         "provider": "groq",
         "model": "llama-3.3-70b-versatile",
-        "temperature": 0.2
+        "temperature": 0.2,
+        "timeout_seconds": 90
     },
     "transcription": {
         "provider": "groq",
-        "model": "whisper-large-v3-turbo"
+        "model": "whisper-large-v3-turbo",
+        "language": "en",
+        "prefer_cache": true
+    },
+    "screen": {
+        "mode": "suggest",
+        "default_duration_seconds": 3.5,
+        "min_match_score": 0.25
     },
     "assets": {
         "music_library": "E:/Assets/Audio/Music",
@@ -24,11 +32,14 @@
         "punchinDurationMs": 2000
     },
     "output": {
+        "artifacts_dir": "output/autovid",
         "resolution": "1920x1080",
         "fps": 30,
         "codec": "libx265",
         "crf": 23,
-        "preset": "medium"
+        "preset": "medium",
+        "audio_codec": "aac",
+        "audio_bitrate": "192k"
     },
     "projectStructure": {
         "00_Notes": [
