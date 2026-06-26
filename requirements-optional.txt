@@ -1,0 +1,4 @@
+# Optional $0/local helpers. Install only what your Python version supports.
+yt-dlp>=2025.1.0          # enrich YouTube outlier scores with public video metadata
+opencv-python>=4.10.0     # local thumbnail pose detection
+mediapipe>=0.10.14        # local thumbnail pose detection; may not support newest Python versions

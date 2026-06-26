@@ -1,0 +1,4 @@
+# One YouTube channel per line.
+# Prefer channel IDs for reliability, but @handle URLs can work too.
+# UCxxxxxxxxxxxxxxxxxxxxxx
+# https://www.youtube.com/@SomeHandle

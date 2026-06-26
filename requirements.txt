@@ -1,0 +1,6 @@
+# AutoVId core has no Python package dependencies.
+# Requirements:
+# - Python 3.10+
+# - ffmpeg + ffprobe on PATH for video editing
+#
+# Optional extras are listed in requirements-optional.txt.
